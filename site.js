@@ -3,6 +3,25 @@
 (function () {
   'use strict';
 
+  // Where did this visitor come from? Saved once per visit, sent with any form.
+  try {
+    var q = new URLSearchParams(location.search);
+    var src = q.get('src') || q.get('utm_source');
+    var ss = window.sessionStorage;
+    if (!ss.getItem('ty_src')) {
+      var ref = '';
+      try { if (document.referrer) { var rh = new URL(document.referrer).hostname; if (rh !== location.hostname) ref = rh; } } catch (e) {}
+      ss.setItem('ty_src', src || ref || 'direct');
+      ss.setItem('ty_land', location.pathname);
+    } else if (src) { ss.setItem('ty_src', src); }
+    var fill = function () {
+      document.querySelectorAll('input[name="source"]').forEach(function (i) { i.value = ss.getItem('ty_src') || ''; });
+      document.querySelectorAll('input[name="landing"]').forEach(function (i) { i.value = ss.getItem('ty_land') || ''; });
+    };
+    fill();
+    document.addEventListener('submit', fill, true);
+  } catch (e) {}
+
   var yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
 

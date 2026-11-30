@@ -1044,3 +1044,9 @@ h1.mc-title { margin-top: 2px; font-size: clamp(2rem, 5vw, 2.75rem); line-height
 .h-videos[hidden], .h-reviews[hidden] { display: none !important; }
 .next-line { margin: 4px 0 14px; font-size: 15px; line-height: 1.45; color: var(--fg-muted); max-width: none; } .next-line b { color: var(--fg); }
 .h-team-strip figure:first-child img { object-position: 50% 12%; }
+
+/* Adult path in hero, text-my-score on the free check */
+.hero-adult { margin-top: 10px; font-size: 15px; color: var(--fg-muted); }
+.hero-adult a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.rs-text-ty { margin-top: 10px; font-size: 15px; text-align: center; }
+.rs-text-ty a { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }

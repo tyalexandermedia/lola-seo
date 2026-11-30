@@ -14,13 +14,13 @@
   <meta property="og:title" content="Free 3-Minute Movement Check: Ankles, Knees, Hips | Coach Ty">
   <meta property="og:description" content="Four quick movement tests you can do at home, one at a time. Tap what you see and get your score plus one drill to start on. Free, from Coach Ty, based in St. Pete.">
   <meta property="og:url" content="https://coachtyalexander.com/baseline/">
-  <meta property="og:image" content="https://coachtyalexander.com/images/og.jpg">
+  <meta property="og:image" content="https://coachtyalexander.com/images/og-basketball.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Free 3-Minute Movement Check: Ankles, Knees, Hips | Coach Ty">
   <meta name="twitter:description" content="Four quick movement tests you can do at home, one at a time. Tap what you see and get your score plus one drill to start on. Free, from Coach Ty, based in St. Pete.">
-  <meta name="twitter:image" content="https://coachtyalexander.com/images/og.jpg">
+  <meta name="twitter:image" content="https://coachtyalexander.com/images/og-basketball.jpg">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230C0C0D'/><text x='50' y='72' font-size='62' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23E6A94E'>T</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,6 +191,7 @@
               </div>
               <a href="/start/" class="btn btn--block rs-cta" id="ctaBtn"><span id="ctaTitle">Book my first session</span><small id="ctaText"></small></a>
               <p class="rs-reassure">No payment now. Pick a day and I'll text you to confirm.</p>
+              <p class="rs-text-ty">Rather talk it through first? <a href="sms:+17273006573" id="textScore">Text me your score</a>.</p>
             </div>
             <ul class="rs-tiles" id="scoreList" aria-label="Your results by area"></ul>
             <div class="rs-focus" id="rsFocus">
@@ -332,6 +333,8 @@
       var lead = weakest ? 'Fix my ' + NAMES[weakest].toLowerCase() : 'Build on it';
       $('ctaTitle').textContent = lead + (bb ? ': book semi-private' : ': start strength');
       $('ctaText').textContent = bb ? 'Semi-private 8-pack, $280 for 8 sessions' : '4-pack: 4 sessions for $200';
+      var msg = 'Hi Coach Ty, I took your free movement check and scored ' + total + '/8' + (weakest ? ', and my weakest area was ' + NAMES[weakest].toLowerCase() : '') + '. ' + (bb ? "It's for a basketball player." : "It's for me.");
+      $('textScore').href = 'sms:+17273006573?&body=' + encodeURIComponent(msg);
       save({ total: total, at: Date.now(), scores: scores, who: who });
       show('result');
     }

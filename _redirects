@@ -4,6 +4,10 @@
 # coachtyalexander.com is the coaching site (movement, mobility, strength).
 # See MIGRATION.md for history.
 
+# Short links for the Instagram bio and printed QR codes (tagged so form leads show the source)
+/ig   /?src=instagram   302
+/qr   /?src=qr          302
+
 # Short basketball URL → the established basketball page
 /basketball  /basketball-performance/  301
 
