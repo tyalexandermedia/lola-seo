@@ -1108,3 +1108,6 @@ html.sheet-lock, html.sheet-lock body { overflow: hidden; }
   .home .h-card { flex: 0 0 84%; scroll-snap-align: center; }
   .home .h-swipe { display: block; margin: 0; font-size: 14px; color: var(--fg-muted); text-align: right; }
 }
+
+/* Book bar is for phones only; keep it off on laptop and desktop */
+@media (min-width: 900px) { .h-sticky { display: none; } }
