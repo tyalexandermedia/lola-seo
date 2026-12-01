@@ -198,6 +198,32 @@
               <p class="rs-focus-tag" id="rsFocusTag"></p>
               <p class="rs-focus-drill" id="rsFocusDrill"></p>
             </div>
+            <div class="rs-save" id="rsSave">
+              <h3 class="rs-save-h" id="rsSaveH">Want a plan for your weakest area?</h3>
+              <p class="rs-save-p">Leave your number and I'll text you a plan to fix it, plus a reminder to retest in 4 weeks.</p>
+              <form id="planForm" name="movement-check-plan" method="POST" data-netlify="true" netlify-honeypot="company" novalidate><input type="hidden" name="source" value=""><input type="hidden" name="landing" value="">
+                <input type="hidden" name="form-name" value="movement-check-plan">
+                <input type="hidden" name="score" id="pScore">
+                <input type="hidden" name="weakest_area" id="pWeak">
+                <input type="hidden" name="who" id="pWho">
+                <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;" tabindex="-1">
+                  <label>Company (leave blank)<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="pName">First name</label>
+                    <input type="text" id="pName" name="name" autocomplete="given-name" required>
+                  </div>
+                  <div class="field">
+                    <label for="pPhone">Mobile number</label>
+                    <input type="tel" id="pPhone" name="phone" autocomplete="tel" inputmode="tel" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn--block" id="planBtn">Text me my plan</button>
+                <p class="form-note">Just me texting you. No spam, no payment.</p>
+                <div class="form-status" id="planStatus" role="status" aria-live="polite"></div>
+              </form>
+            </div>
             <p class="price-note">Your score is saved on this device. Retest in 4 weeks to see the change.</p>
           </div>
 
@@ -335,6 +361,8 @@
       $('ctaText').textContent = bb ? 'Semi-private 8-pack, $280 for 8 sessions' : '4-pack: 4 sessions for $200';
       var msg = 'Hi Coach Ty, I took your free movement check and scored ' + total + '/8' + (weakest ? ', and my weakest area was ' + NAMES[weakest].toLowerCase() : '') + '. ' + (bb ? "It's for a basketball player." : "It's for me.");
       $('textScore').href = 'sms:+17273006573?&body=' + encodeURIComponent(msg);
+      $('pScore').value = total + '/8'; $('pWeak').value = weakest ? NAMES[weakest] : 'None'; $('pWho').value = bb ? 'Basketball player' : 'Adult';
+      $('rsSaveH').textContent = weakest ? 'Want a plan to fix your ' + NAMES[weakest].toLowerCase() + '?' : 'Want a plan to build on it?';
       save({ total: total, at: Date.now(), scores: scores, who: who });
       show('result');
     }
@@ -358,6 +386,24 @@
     var prev = load();
     if (prev) { $('checkLast').textContent = 'Last time you scored ' + prev.total + '/8 on ' + nice(prev.at) + '. Take it again to see the change.'; $('checkLast').hidden = false; }
     show(ORDER[0]);
+  })();
+  </script>
+  <script>
+  (function () {
+    var form = document.getElementById('planForm'); if (!form) return;
+    var st = document.getElementById('planStatus'), btn = document.getElementById('planBtn');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); st.className = 'form-status';
+      if (!form.checkValidity()) { st.textContent = 'Add your first name and mobile number.'; st.className = 'form-status show err'; var bad = form.querySelector(':invalid'); if (bad) bad.focus(); return; }
+      btn.disabled = true; var orig = btn.textContent; btn.textContent = 'Sending…';
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          var name = (form.elements.name.value.trim().split(' ')[0]) || 'there';
+          document.getElementById('rsSave').innerHTML = '<h3 class="rs-save-h">Got it, ' + name.replace(/[<>&"]/g, '') + '.</h3><p class="rs-save-p">I\'ll text you your plan. Save my number: (727) 300-6573.</p>';
+        })
+        .catch(function () { btn.disabled = false; btn.textContent = orig; st.textContent = "That didn't send. Try again, or text me at (727) 300-6573."; st.className = 'form-status show err'; });
+    });
   })();
   </script>
 </body>
