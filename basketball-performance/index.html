@@ -26,6 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
 
   <script type="application/ld+json">
@@ -413,6 +415,25 @@
       </div>
     </section>
   </main>
+
+  <div class="sticky-cta h-sticky m-bar ink">
+    <button type="button" class="btn btn--block" data-sheet-open aria-controls="mSheet" aria-expanded="false">Book a pack &middot; from $160</button>
+    <a href="sms:+17273006573" class="btn btn--outline h-sticky-text">Text Ty</a>
+  </div>
+  <div class="m-sheet" id="mSheet" hidden>
+    <div class="m-sheet-scrim" data-sheet-close></div>
+    <div class="m-sheet-panel ink" role="dialog" aria-modal="true" aria-labelledby="mSheetH">
+      <div class="m-sheet-grab" aria-hidden="true"></div>
+      <div class="m-sheet-top"><h2 class="m-sheet-h" id="mSheetH">Pick your pack.</h2><button type="button" class="m-sheet-x" data-sheet-close aria-label="Close">&times;</button></div>
+      <ul class="m-packs">
+        <li><a class="m-pack m-pack--top" href="/start/?path=basketball&amp;format=Semi-private&amp;pack=8"><span class="m-pack-tag">Best value</span><span class="m-pack-name">Semi-private 8-pack</span><span class="m-pack-sub">8 sessions, $35 each</span><span class="m-pack-price">$280</span></a></li>
+        <li><a class="m-pack" href="/start/?path=basketball&amp;format=Semi-private&amp;pack=4"><span class="m-pack-tag">Try it first</span><span class="m-pack-name">Semi-private 4-pack</span><span class="m-pack-sub">4 sessions, $40 each</span><span class="m-pack-price">$160</span></a></li>
+        <li><a class="m-pack" href="/start/?path=basketball&amp;format=One-on-one&amp;pack=4"><span class="m-pack-tag">Limited spots</span><span class="m-pack-name">One-on-one 4-pack</span><span class="m-pack-sub">Or 8 for $480</span><span class="m-pack-price">$260</span></a></li>
+        <li><a class="m-pack" href="/start/?path=strength"><span class="m-pack-tag">For adults</span><span class="m-pack-name">Strength 4-pack</span><span class="m-pack-sub">4 sessions, $50 each</span><span class="m-pack-price">$200</span></a></li>
+      </ul>
+      <p class="m-sheet-note">No payment now. Love your first session or your next one's free.</p>
+    </div>
+  </div>
 
   <footer class="site-footer ink">
     <div class="wrap">

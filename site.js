@@ -70,6 +70,29 @@
     });
   }
 
+  // Book bar bottom sheet (phones): pick a pack without leaving the page.
+  var sheetEl = document.getElementById('mSheet');
+  if (sheetEl) {
+    var opener = document.querySelector('[data-sheet-open]'), panel = sheetEl.querySelector('.m-sheet-panel');
+    var openSheet = function () { sheetEl.hidden = false; requestAnimationFrame(function () { sheetEl.classList.add('open'); }); document.documentElement.classList.add('sheet-lock'); if (opener) opener.setAttribute('aria-expanded', 'true'); var first = sheetEl.querySelector('.m-pack'); if (first) first.focus({ preventScroll: true }); };
+    var closeSheet = function () { sheetEl.classList.remove('open'); document.documentElement.classList.remove('sheet-lock'); if (opener) { opener.setAttribute('aria-expanded', 'false'); opener.focus({ preventScroll: true }); } setTimeout(function () { if (!sheetEl.classList.contains('open')) sheetEl.hidden = true; }, 260); };
+    document.querySelectorAll('[data-sheet-open]').forEach(function (b) { b.addEventListener('click', openSheet); });
+    sheetEl.querySelectorAll('[data-sheet-close]').forEach(function (b) { b.addEventListener('click', closeSheet); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheetEl.hidden) closeSheet(); });
+    var y0 = null;
+    panel.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+    panel.addEventListener('touchmove', function (e) { if (y0 === null) return; var dy = e.touches[0].clientY - y0; if (dy > 0) panel.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+    panel.addEventListener('touchend', function (e) { if (y0 === null) return; var dy = e.changedTouches[0].clientY - y0; panel.style.transform = ''; y0 = null; if (dy > 80) closeSheet(); });
+  }
+
+  // Text Ty links open with a starter message that fits the page.
+  try {
+    var pth = location.pathname;
+    var topic = /strength|personal-trainer/.test(pth) ? 'strength training for myself' : (/baseline/.test(pth) ? 'the free movement check' : 'basketball training for my player');
+    var body = encodeURIComponent('Hi Coach Ty, I have a question about ' + topic + '.');
+    document.querySelectorAll('a[href="sms:+17273006573"]').forEach(function (a) { a.href = 'sms:+17273006573?&body=' + body; });
+  } catch (e) {}
+
   // Mobile apply bar: appears once the page's top section has scrolled out.
   var bar = document.querySelector('.sticky-cta');
   if (bar) {
