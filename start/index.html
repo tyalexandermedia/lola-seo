@@ -52,6 +52,7 @@
         <a href="/strength/">Strength</a>
         <a href="/baseline/">Free baseline</a>
         <a href="/about/">About</a>
+        <a href="https://coach-ty-app.vercel.app/login" class="nav-text">Log in</a>
         <a href="/start/" class="btn btn--sm">Book now</a>
       </nav>
       <a href="/start/" class="btn btn--sm nav-apply">Book now</a>
@@ -63,6 +64,7 @@
     <a href="/strength/">Strength</a>
     <a href="/baseline/">Free baseline</a>
     <a href="/about/">About</a>
+    <a href="https://coach-ty-app.vercel.app/login">Log in</a>
     <a href="/start/" class="btn btn--block">Book now</a>
   </nav>
 
@@ -282,7 +284,7 @@
       $('priceKicker').textContent = p.kicker;
       $('priceBig').textContent = p.big; $('priceUnit').textContent = p.unit || '';
       $('priceWas').textContent = p.was || ''; $('priceWas').hidden = !p.was;
-      $('priceNote').textContent = state.path === 'basketball' ? "Love your first session or your next one's free." : 'I come to you, anywhere in Pinellas County.';
+      $('priceNote').textContent = state.path === 'basketball' ? "" : 'I come to you, anywhere in Pinellas County.';
       $('priceSub').textContent = p.sub;
       $('priceAfter').textContent = p.after; $('priceAfter').hidden = !p.after;
       var ul = $('priceList'); ul.innerHTML = '';
