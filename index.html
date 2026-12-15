@@ -247,12 +247,14 @@
   @media(max-width:560px){.x-qs fieldset{grid-template-columns:minmax(0,1fr)}.x-rows a{grid-template-columns:minmax(0,1fr) auto}.x-rows span{display:none}.x-rows b small{display:block;color:var(--x-mute);font-weight:400;font-size:14px}}
 
   /* what they walk away with */
-  .x-gets{padding-bottom:clamp(64px,9vw,120px)}
-  .x-getlist{list-style:none;counter-reset:g;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-  .x-getlist li{counter-increment:g;padding:24px 22px 26px;border-radius:18px;border:1px solid var(--x-line);background:linear-gradient(180deg,rgba(230,169,78,.07),transparent 60%)}
-  .x-getlist li::before{content:"0" counter(g);display:block;font-stretch:66%;font-weight:850;font-size:40px;line-height:1;color:var(--x-gold);margin-bottom:16px}
-  .x-getlist b{display:block;font-size:19px;line-height:1.25;margin-bottom:8px}
-  .x-getlist span{display:block;color:var(--x-soft);font-size:16px}
+  .x-gets{padding-bottom:clamp(40px,5vw,72px)}
+  .x-getlist{list-style:none;counter-reset:g;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .x-getlist li{counter-increment:g;padding:18px 18px 20px;border-radius:16px;border:1px solid var(--x-line);background:linear-gradient(180deg,rgba(230,169,78,.07),transparent 60%)}
+  .x-getlist li::before{content:"0" counter(g);display:block;font-stretch:66%;font-weight:850;font-size:32px;line-height:1;color:var(--x-gold);margin-bottom:10px}
+  .x-getlist b{display:block;font-size:18px;line-height:1.22;margin-bottom:6px}
+  @media(max-width:1099px){.x-getlist{grid-template-columns:repeat(6,minmax(0,1fr))}.x-getlist li{grid-column:span 2}.x-getlist li:nth-child(n+4){grid-column:span 3}}
+  @media(max-width:620px){.x-getlist{grid-template-columns:minmax(0,1fr);gap:10px}.x-getlist li,.x-getlist li:nth-child(n+4){grid-column:auto}}
+  .x-getlist span{display:block;color:var(--x-soft);font-size:15px;line-height:1.45}
 
   /* Florida Rain open gyms */
   .x-rain{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(36px,5vw,64px);padding:clamp(26px,4vw,48px);border-radius:22px;background:var(--x-bg2);border:1px solid rgba(230,169,78,.45)}
