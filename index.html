@@ -135,6 +135,10 @@
   .x-note{margin-top:10px;color:var(--x-mute);font-size:15px}
   .x-extra{margin-top:6px;color:var(--x-soft);font-size:15px}
   .x-extra a{text-decoration-color:var(--x-gold);text-underline-offset:4px}
+  .x-hero{position:relative;isolation:isolate}
+  .x-court{position:absolute;z-index:-1;top:0;right:max(2vw,8px);width:min(560px,62vw);height:auto;color:var(--x-gold);opacity:.11;pointer-events:none}
+  .x-cue{position:fixed;left:0;top:0;z-index:25;pointer-events:none;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--x-soft);opacity:0;transition:opacity .4s;white-space:nowrap}
+  .x-cue.x-vis{opacity:1}
   .x-cover{margin:0}
   .x-cover img{width:100%}
   .x-shine{position:relative;overflow:hidden;border-radius:18px;transform-origin:50% 0}
@@ -344,6 +348,8 @@
   .x-ball svg{width:100%;height:100%;display:block}
   .x-shadow{width:54px;height:10px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(3px)}
   .x-ball.x-vis,.x-shadow.x-vis{opacity:1}
+  .x-ball.x-idle svg{animation:x-idle 1.1s cubic-bezier(.45,0,.55,1) infinite}
+  @keyframes x-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
   .x-btn.x-landed{animation:x-land .6s cubic-bezier(.2,.8,.2,1)}
   @keyframes x-land{30%{transform:scale(.94)}60%{transform:scale(1.05)}100%{transform:none}}
 
@@ -362,7 +368,7 @@
     }
   }
   @media (prefers-reduced-motion:reduce){
-    .x-ball,.x-shadow{display:none}
+    .x-ball,.x-shadow,.x-cue{display:none}
     .x *,.x *::before,.x *::after{transition:none!important;animation:none!important}
   }
   </style>
@@ -399,6 +405,7 @@
 
   <main id="main" class="x">
     <section class="x-w x-hero" data-hero>
+      <svg class="x-court" viewBox="0 0 600 600" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="300" cy="0" r="90"/><path d="M60 0v170a240 240 0 0 0 480 0V0"/><path d="M210 0v190h180V0"/><circle cx="300" cy="190" r="60"/><path d="M0 600a300 300 0 0 1 600 0"/></g></svg>
       <h1><span class="x-wd"><span>Build</span></span> <span class="x-wd"><span>the</span></span> <span class="x-wd"><span>athlete</span></span> <span class="x-wd"><span>under</span></span> <span class="x-wd"><span>the</span></span> <span class="x-wd"><span>player.</span></span></h1>
       <div class="x-row">
         <p class="x-lead">Skills, strength and conditioning for basketball players across Pinellas County, from the head coach of Florida Rain. We find what's holding your player back, train it, and show you what changed.</p>
@@ -653,6 +660,7 @@
 
     <div class="x-ball" id="ball" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><radialGradient id="ballg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><circle cx="50" cy="50" r="47" fill="#E07A2E"/><circle cx="50" cy="50" r="47" fill="url(#ballg)"/><g fill="none" stroke="#2a1608" stroke-width="3.2"><path d="M50 3v94M3 50h94"/><path d="M18 14c14 12 18 26 18 36s-4 24-18 36"/><path d="M82 14C68 26 64 40 64 50s4 24 18 36"/></g></svg></div>
     <div class="x-shadow" id="shadow" aria-hidden="true"></div>
+    <div class="x-cue" id="cue" aria-hidden="true">Scroll</div>
     <div class="x-bar" id="bar" aria-hidden="true">
       <p><b>Not sure which plan fits?</b>Three quick questions and I'll point you to it.</p>
       <a class="x-btn" href="#packs" tabindex="-1">Find my plan</a>
@@ -802,26 +810,39 @@
 
     /* a basketball dribbles down the right edge as you scroll, then lands on the last Book button */
     if (!reduce && window.requestAnimationFrame) {
-      var ball = $('ball'), sh = $('shadow'), goal = $('goal'), S = 54, ticking = false, landed = false;
+      var ball = $('ball'), sh = $('shadow'), cue = $('cue'), goal = $('goal'), S = 54, ticking = false, landed = false;
+      var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
       var frame = function () {
         ticking = false;
         var vw = innerWidth, vh = innerHeight, y = window.pageYOffset, wide = vw >= 900;
         var g = goal.getBoundingClientRect();
         var gx = g.left + g.width / 2 - S / 2, gy = g.top - S + 4;
-        var endK = Math.max(0, Math.min(1, 1 - (g.top - vh * .55) / (vh * .45)));
-        var started = y > vh * .6;
+        var endK = clamp(1 - (g.top - vh * .55) / (vh * .45));
         var floor = vh - (wide ? 40 : 110) - S;
+        /* resting spot on the first screen: bottom centre on laptops, bottom right on phones */
+        var hx = wide ? vw / 2 - S / 2 : vw - S - 18, hy = vh - S - (wide ? 34 : 26);
+        var startK = clamp(y / (vh * .5));
         var hgt = Math.min(260, vh * .32);
         var ph = (y / 520) % 1;
         var by = floor - hgt * (1 - Math.pow(2 * ph - 1, 2));
         var bx = vw - S - Math.max(18, (vw - 1240) / 2 - S - 10);
-        var show = (wide && started) || endK > 0;
-        var x = bx + (gx - bx) * endK, yy = by + (gy - by) * endK;
-        var sq = (!endK && by > floor - 6) ? ' scale(1.08,.9)' : '';
+        var px, py;
+        if (wide) { px = hx + (bx - hx) * startK; py = hy + (by - hy) * startK; }
+        else { px = hx; py = hy; }
+        var idle = y < 8 && !endK;
+        var show = endK > 0 || (wide ? true : startK < 1);
+        var x = px + (gx - px) * endK, yy = py + (gy - py) * endK;
+        var sq = (wide && startK >= 1 && !endK && by > floor - 6) ? ' scale(1.08,.9)' : '';
         ball.style.transform = 'translate(' + x + 'px,' + yy + 'px) rotate(' + (y * .6) + 'deg)' + sq;
-        var lift = (floor - by) / hgt;
-        sh.style.transform = 'translate(' + bx + 'px,' + (floor + S - 4) + 'px) scale(' + (1 - lift * .5) + ')';
-        ball.classList.toggle('x-vis', show); sh.classList.toggle('x-vis', show && endK === 0);
+        ball.style.opacity = (!wide && !endK) ? String(1 - startK) : '';
+        ball.classList.toggle('x-idle', idle);
+        var restY = (wide && startK >= 1) ? floor : py;
+        var lift = (wide && startK >= 1) ? (floor - by) / hgt : 0;
+        sh.style.transform = 'translate(' + px + 'px,' + (restY + S - 4) + 'px) scale(' + (1 - lift * .5) + ')';
+        ball.classList.toggle('x-vis', show); sh.classList.toggle('x-vis', show && endK === 0 && (wide || startK < 1));
+        sh.style.opacity = (!wide && !endK) ? String(1 - startK) : '';
+        cue.style.transform = 'translate(' + (hx + S / 2) + 'px,' + (hy + S + 4) + 'px) translateX(-50%)';
+        cue.classList.toggle('x-vis', y < 40);
         if (endK >= 1 && !landed) { landed = true; goal.classList.remove('x-landed'); void goal.offsetWidth; goal.classList.add('x-landed'); }
         if (endK < .9) landed = false;
       };
