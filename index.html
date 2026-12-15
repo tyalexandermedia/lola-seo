@@ -253,7 +253,7 @@
   .x-getlist li::before{content:"0" counter(g);display:block;font-stretch:66%;font-weight:850;font-size:32px;line-height:1;color:var(--x-gold);margin-bottom:10px}
   .x-getlist b{display:block;font-size:18px;line-height:1.22;margin-bottom:6px}
   @media(max-width:1099px){.x-getlist{grid-template-columns:repeat(6,minmax(0,1fr))}.x-getlist li{grid-column:span 2}.x-getlist li:nth-child(n+4){grid-column:span 3}}
-  @media(max-width:620px){.x-getlist{grid-template-columns:minmax(0,1fr);gap:10px}.x-getlist li,.x-getlist li:nth-child(n+4){grid-column:auto}}
+  @media(max-width:620px){.x-getlist{grid-template-columns:minmax(0,1fr);gap:8px}.x-getlist li,.x-getlist li:nth-child(n+4){grid-column:auto}.x-getlist li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding:14px 16px 16px}.x-getlist li::before{grid-row:1/3;margin:0;font-size:28px}}
   .x-getlist span{display:block;color:var(--x-soft);font-size:15px;line-height:1.45}
 
   /* Florida Rain open gyms */
