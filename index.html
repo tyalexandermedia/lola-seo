@@ -38,75 +38,330 @@
 
   <!-- Structured data -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://coachtyalexander.com/#website",
-        "url": "https://coachtyalexander.com/",
-        "name": "Coach Ty Alexander",
-        "inLanguage": "en-US",
-        "publisher": { "@id": "https://coachtyalexander.com/#coachty" }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://coachtyalexander.com/#coachty",
-        "name": "Ty Alexander",
-        "alternateName": "Coach Ty",
-        "jobTitle": "Personal Trainer & Basketball Coach",
-        "description": "Head Coach with Florida Rain, coaching since 2012, with over 1,000 kids trained.",
-        "slogan": "Build the athlete under the player.",
-        "url": "https://coachtyalexander.com/about/",
-        "image": "https://coachtyalexander.com/images/ty-hyrox-sled-pull.jpg",
-        "hasCredential": [
-          { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "USA Basketball Gold Coach" },
-          { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "CPR and First Aid" }
-        ],
-        "address": { "@type": "PostalAddress", "addressLocality": "St. Petersburg", "addressRegion": "Florida", "addressCountry": "US" }, "areaServed": [{ "@type": "City", "name": "St. Petersburg, FL" }, { "@type": "AdministrativeArea", "name": "Pinellas County, FL" }],
-        "sameAs": [ "https://www.instagram.com/coachtyrellalexander", "https://www.instagram.com/floridarainhoops" ]
-      },
-      {
-        "@type": ["LocalBusiness", "SportsActivityLocation"],
-        "@id": "https://coachtyalexander.com/#business",
-        "name": "Coach Ty Alexander Training",
-        "description": "Basketball skills, strength and conditioning for players, plus strength training for adults. Sessions at a St. Pete gym or in-home, with the location confirmed when you book.",
-        "url": "https://coachtyalexander.com/",
-        "image": "https://coachtyalexander.com/images/og-basketball.jpg",
-        "telephone": "+1-727-300-6573",
-        "priceRange": "$160 to $480 per pack",
-        "slogan": "Build the athlete under the player.",
-        "founder": { "@id": "https://coachtyalexander.com/#coachty" },
-        "address": { "@type": "PostalAddress", "addressLocality": "St. Petersburg", "addressRegion": "FL", "addressCountry": "US" },
-        "areaServed": [
-          { "@type": "AdministrativeArea", "name": "Pinellas County, FL" },
-          { "@type": "City", "name": "St. Petersburg, FL" },
-          { "@type": "City", "name": "Clearwater, FL" },
-          { "@type": "City", "name": "Largo, FL" },
-          { "@type": "City", "name": "Seminole, FL" },
-          { "@type": "City", "name": "Dunedin, FL" },
-          { "@type": "City", "name": "Palm Harbor, FL" },
-          { "@type": "City", "name": "Safety Harbor, FL" },
-          { "@type": "City", "name": "Oldsmar, FL" }
-        ],
-        "sameAs": [ "https://www.instagram.com/coachtyrellalexander" ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://coachtyalexander.com/#faq",
-        "mainEntity": [
-          { "@type": "Question", "name": "Do I need to be an athlete to train with you?", "acceptedAnswer": { "@type": "Answer", "text": "No. You need to want to move well and train hard. We start from where you are today and build strength, mobility and conditioning from there." } },
-          { "@type": "Question", "name": "Where are you located?", "acceptedAnswer": { "@type": "Answer", "text": "I'm based in St. Pete and serve all of Pinellas County. Sessions are at a St. Pete gym or in your home, and I confirm the location when you book. Adults can also train at their own gym." } },
-          { "@type": "Question", "name": "How much does coaching cost?", "acceptedAnswer": { "@type": "Answer", "text": "Everything comes in packs. Semi-private basketball for 2 to 4 players is 8 sessions for $280 ($35 a session) or 4 for $160. One-on-one is 4 sessions for $260 or 8 for $480. Strength and conditioning is a 4-pack: 4 sessions for $200." } },
-          { "@type": "Question", "name": "How do I start?", "acceptedAnswer": { "@type": "Answer", "text": "Tap Book now, pick basketball or strength, choose a day and I'll text you to confirm. It takes about 30 seconds and there's no payment on the page." } },
-          { "@type": "Question", "name": "What should my player bring?", "acceptedAnswer": { "@type": "Answer", "text": "Basketball shoes and water. I bring the equipment." } },
-          { "@type": "Question", "name": "What ages do you train?", "acceptedAnswer": { "@type": "Answer", "text": "I coach middle school and high school players, and adults train with me in strength and conditioning. Tell me the player's age and level when you book." } },
-          { "@type": "Question", "name": "How long do we have to use a pack?", "acceptedAnswer": { "@type": "Answer", "text": "Use an 8-pack within 10 weeks. That keeps training steady enough to see real change between the first and last session." } },
-          { "@type": "Question", "name": "What if we need to reschedule or cancel?", "acceptedAnswer": { "@type": "Answer", "text": "Text me as early as you can and we'll find another time. I go over the details when you book." } }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://coachtyalexander.com/#website",
+      "url": "https://coachtyalexander.com/",
+      "name": "Coach Ty Alexander",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://coachtyalexander.com/#coachty"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://coachtyalexander.com/#coachty",
+      "name": "Ty Alexander",
+      "alternateName": "Coach Ty",
+      "jobTitle": "Basketball Coach and Strength & Conditioning Coach",
+      "description": "Head Coach with Florida Rain, coaching since 2012, with over 1,000 kids trained.",
+      "slogan": "Build the athlete under the player.",
+      "url": "https://coachtyalexander.com/about/",
+      "image": "https://coachtyalexander.com/images/ty-hyrox-sled-pull.jpg",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "USA Basketball Gold Coach"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "name": "CPR and First Aid"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "St. Petersburg",
+        "addressRegion": "Florida",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "St. Petersburg, FL"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Pinellas County, FL"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/coachtyrellalexander"
+      ],
+      "knowsAbout": [
+        "Basketball skills training",
+        "Strength and conditioning",
+        "Athletic movement and mobility",
+        "Youth basketball development"
+      ],
+      "memberOf": {
+        "@id": "https://coachtyalexander.com/#floridarain"
+      }
+    },
+    {
+      "@type": "SportsTeam",
+      "@id": "https://coachtyalexander.com/#floridarain",
+      "name": "Florida Rain",
+      "alternateName": "Florida Rain Hoops",
+      "sport": "Basketball",
+      "coach": {
+        "@id": "https://coachtyalexander.com/#coachty"
+      },
+      "sameAs": [
+        "https://www.instagram.com/floridarainhoops",
+        "https://www.youtube.com/@coachtyhoops"
+      ]
+    },
+    {
+      "@type": [
+        "LocalBusiness",
+        "SportsActivityLocation"
+      ],
+      "@id": "https://coachtyalexander.com/#business",
+      "name": "Coach Ty Alexander Training",
+      "description": "Basketball skills, strength and conditioning for players, plus strength training for adults. Sessions at a St. Pete gym or in-home, with the location confirmed when you book.",
+      "url": "https://coachtyalexander.com/",
+      "image": "https://coachtyalexander.com/images/og-basketball.jpg",
+      "telephone": "+1-727-300-6573",
+      "priceRange": "$160 to $480 per pack",
+      "slogan": "Build the athlete under the player.",
+      "founder": {
+        "@id": "https://coachtyalexander.com/#coachty"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "St. Petersburg",
+        "addressRegion": "FL",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Pinellas County, FL"
+        },
+        {
+          "@type": "City",
+          "name": "St. Petersburg, FL"
+        },
+        {
+          "@type": "City",
+          "name": "Clearwater, FL"
+        },
+        {
+          "@type": "City",
+          "name": "Largo, FL"
+        },
+        {
+          "@type": "City",
+          "name": "Seminole, FL"
+        },
+        {
+          "@type": "City",
+          "name": "Dunedin, FL"
+        },
+        {
+          "@type": "City",
+          "name": "Palm Harbor, FL"
+        },
+        {
+          "@type": "City",
+          "name": "Safety Harbor, FL"
+        },
+        {
+          "@type": "City",
+          "name": "Oldsmar, FL"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/coachtyrellalexander"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Training packs",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Semi-private basketball training, 8-pack",
+            "description": "8 sessions, groups of 2 to 4 players, $35 a session. Use your sessions within 10 weeks. No payment to book.",
+            "price": "280",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://coachtyalexander.com/start/?path=basketball&format=Semi-private&pack=8",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Semi-private basketball training, 8-pack",
+              "provider": {
+                "@id": "https://coachtyalexander.com/#business"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Pinellas County, FL"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Semi-private basketball training, 4-pack",
+            "description": "4 sessions, groups of 2 to 4 players, $40 a session. Use your sessions within 10 weeks. No payment to book.",
+            "price": "160",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://coachtyalexander.com/start/?path=basketball&format=Semi-private&pack=4",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Semi-private basketball training, 4-pack",
+              "provider": {
+                "@id": "https://coachtyalexander.com/#business"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Pinellas County, FL"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "One-on-one basketball training, 8-pack",
+            "description": "8 one-on-one sessions, $60 a session. Use your sessions within 10 weeks. No payment to book.",
+            "price": "480",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://coachtyalexander.com/start/?path=basketball&format=One-on-one&pack=8",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "One-on-one basketball training, 8-pack",
+              "provider": {
+                "@id": "https://coachtyalexander.com/#business"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Pinellas County, FL"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "One-on-one basketball training, 4-pack",
+            "description": "4 one-on-one sessions, $65 a session. Use your sessions within 10 weeks. No payment to book.",
+            "price": "260",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://coachtyalexander.com/start/?path=basketball&format=One-on-one&pack=4",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "One-on-one basketball training, 4-pack",
+              "provider": {
+                "@id": "https://coachtyalexander.com/#business"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Pinellas County, FL"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Adult strength and conditioning, 4-pack",
+            "description": "4 sessions, $50 a session. Use your sessions within 10 weeks. No payment to book.",
+            "price": "200",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://coachtyalexander.com/start/?path=strength",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Adult strength and conditioning, 4-pack",
+              "provider": {
+                "@id": "https://coachtyalexander.com/#business"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Pinellas County, FL"
+              }
+            }
+          }
+        ]
+      },
+      "knowsAbout": [
+        "Basketball training",
+        "Strength and conditioning"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://coachtyalexander.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to be an athlete to train with you?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You need to want to move well and train hard. We start from where you are today and build strength, mobility and conditioning from there."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are you located?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I'm based in St. Pete and serve all of Pinellas County. Sessions are at a St. Pete gym or in your home, and I confirm the location when you book. Adults can also train at their own gym."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does coaching cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Everything comes in packs. Semi-private basketball for 2 to 4 players is 8 sessions for $280 ($35 a session) or 4 for $160. One-on-one is 4 sessions for $260 or 8 for $480. Strength and conditioning is a 4-pack: 4 sessions for $200."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tap Book now, pick basketball or strength, choose a day and I'll text you to confirm. It takes about 30 seconds and there's no payment on the page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should my player bring?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Basketball shoes and water. I bring the equipment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What ages do you train?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I coach middle school and high school players, and adults train with me in strength and conditioning. Tell me the player's age and level when you book."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do we have to use a pack?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use an 8-pack within 10 weeks. That keeps training steady enough to see real change between the first and last session."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if we need to reschedule or cancel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Text me as early as you can and we'll find another time. I go over the details when you book."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <style>
   /* Homepage (Dec 2026 redesign). Everything is scoped under .x so the shared site styles stay untouched. */
@@ -580,7 +835,7 @@
           <p class="x-status" id="rainStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
-      <div class="x-foot"><span>Follow the teams on Instagram.</span><span><a class="x-txt" href="https://www.instagram.com/floridarainhoops" rel="noopener">@floridarainhoops</a>&nbsp;&nbsp;&nbsp;<a class="x-txt" href="https://www.instagram.com/coachtyrellalexander" rel="noopener">@coachtyrellalexander</a></span></div>
+      <div class="x-foot"><span>See the teams play.</span><span><a class="x-txt" href="https://www.youtube.com/@coachtyhoops" rel="noopener">Florida Rain Hoops on YouTube</a>&nbsp;&nbsp;&nbsp;<a class="x-txt" href="https://www.instagram.com/floridarainhoops" rel="noopener">@floridarainhoops</a></span></div>
     </section>
 
     <section class="x-w x-how" id="how">
@@ -684,8 +939,6 @@
             <li><a href="/baseline/">Free baseline</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/start/">Book now</a></li>
-            <li><a href="https://www.instagram.com/coachtyrellalexander" rel="noopener">Instagram</a></li>
-            <li><a href="https://www.instagram.com/floridarainhoops" rel="noopener">Florida Rain Hoops</a></li>
           </ul>
         </nav>
         <ul aria-label="Contact">
@@ -693,6 +946,11 @@
           <li><span>Pinellas County, FL</span></li>
         </ul>
       </div>
+      <ul class="social-row" aria-label="Follow Coach Ty">
+        <li><a href="https://www.instagram.com/coachtyrellalexander" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span><small>Training</small>@coachtyrellalexander</span></a></li>
+        <li><a href="https://www.instagram.com/floridarainhoops" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span><small>Florida Rain teams</small>@floridarainhoops</span></a></li>
+        <li><a href="https://www.youtube.com/@coachtyhoops" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span><small>Florida Rain teams</small>Florida Rain Hoops on YouTube</span></a></li>
+      </ul>
       <p class="footer-bottom">&copy; <span id="year">2026</span> Coach Ty Alexander</p>
     </div>
   </footer>
