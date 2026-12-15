@@ -1118,6 +1118,6 @@ html.sheet-lock, html.sheet-lock body { overflow: hidden; }
 .site-footer .social-row a { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px 8px 14px; border: 1px solid var(--line); border-radius: 14px; color: var(--fg); text-decoration: none; font-size: 15px; line-height: 1.2; transition: border-color .2s, background-color .2s; }
 .site-footer .social-row a:hover { border-color: var(--gold); background: rgba(230,169,78,.06); text-decoration: none; }
 .social-row svg { flex: none; color: var(--gold); }
-.social-row span { display: flex; flex-direction: column; }
+.social-row span { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .social-row small { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 2px; }
 @media (max-width: 620px) { .social-row { flex-direction: column; } .site-footer .social-row a { width: 100%; } }
