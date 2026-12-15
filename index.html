@@ -108,6 +108,264 @@
     ]
   }
   </script>
+  <style>
+  /* Homepage (Dec 2026 redesign). Everything is scoped under .x so the shared site styles stay untouched. */
+  .x{--x-bg:#0C0C0D;--x-bg2:#151517;--x-tx:#F3EEE4;--x-soft:#BDB6AA;--x-mute:#8C867C;--x-gold:#E6A94E;--x-gold2:#F2C27A;--x-line:rgba(243,238,228,.13);background:var(--x-bg);color:var(--x-tx);overflow-x:clip}
+  .x *{min-width:0}
+  .x img{max-width:100%;height:auto;display:block;border-radius:0}
+  .x p,.x li{max-width:none}
+  .x a{color:inherit}
+  .x :focus-visible{outline:3px solid var(--x-gold);outline-offset:3px;border-radius:6px}
+  .x-w{max-width:1240px;margin:0 auto;padding-left:max(4vw,18px);padding-right:max(4vw,18px)}
+  .x h2{margin:0 0 20px;font-stretch:68%;font-weight:800;font-size:clamp(44px,6vw,84px);line-height:.92;letter-spacing:-.005em;color:var(--x-tx);max-width:none}
+  .x h3{color:var(--x-tx)}
+  .x-lead{color:var(--x-soft);font-size:clamp(17px,1.5vw,20px);max-width:56ch!important}
+  .x-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;background:var(--x-gold);color:#141210!important;font-weight:700;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,box-shadow .2s}
+  .x-btn:hover{background:var(--x-gold2);box-shadow:0 10px 30px -10px rgba(230,169,78,.6);transform:translateY(-2px)}
+  .x-btn:active{transform:translateY(1px) scale(.98)}
+  .x-txt{display:inline-flex;align-items:center;min-height:52px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--x-gold)}
+  .x-txt:hover{color:var(--x-gold2)}
+  .x-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
+
+  /* hero */
+  .x-hero{padding-top:clamp(36px,6vw,80px)}
+  .x-hero h1{margin:0;font-stretch:66%;font-weight:850;font-size:clamp(64px,12.4vw,178px);line-height:.86;letter-spacing:-.01em;color:var(--x-tx);max-width:none}
+  .x-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin:clamp(24px,3vw,40px) 0 clamp(28px,4vw,56px)}
+  .x-row .x-lead{max-width:44ch!important}
+  .x-note{margin-top:10px;color:var(--x-mute);font-size:15px}
+  .x-extra{margin-top:6px;color:var(--x-soft);font-size:15px}
+  .x-extra a{text-decoration-color:var(--x-gold);text-underline-offset:4px}
+  .x-cover{margin:0}
+  .x-cover img{width:100%}
+  .x-shine{position:relative;overflow:hidden;border-radius:18px;transform-origin:50% 0}
+  .x-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,230,180,.28) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+  .x-cover figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:14px;color:var(--x-mute);font-size:15px}
+  .x-cover figcaption strong{color:var(--x-tx);font-weight:600}
+  .x-wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+  .x-wd>span{display:inline-block}
+
+  /* stats */
+  .x-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px)}
+  .x-stat b{display:block;font-stretch:66%;font-weight:850;font-size:clamp(52px,7vw,104px);line-height:.9;color:var(--x-gold);font-variant-numeric:tabular-nums}
+  .x-stat span{display:block;margin-top:10px;color:var(--x-soft);font-size:16px}
+  @media(max-width:700px){.x-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}}
+
+  /* method */
+  .x-method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);padding-bottom:clamp(40px,6vw,80px)}
+  .x-pin{position:sticky;top:96px;align-self:start;margin:0}
+  .x-pin img{border-radius:18px}
+  .x-pin figcaption{margin-top:12px;color:var(--x-mute);font-size:15px}
+  .x-intro{margin-bottom:clamp(28px,5vh,56px)}
+  .x-step{padding:clamp(28px,5vh,56px) 0;border-top:1px solid var(--x-line)}
+  .x-step:first-of-type{border-top:0;padding-top:0}
+  .x-step h3{margin:0 0 10px;font-stretch:66%;font-weight:850;font-size:clamp(48px,6vw,88px);line-height:.9;transition:color .4s}
+  .x-step.x-on h3{color:var(--x-gold)}
+  .x-step p{color:var(--x-soft);max-width:40ch;font-size:18px}
+  @media(max-width:820px){.x-method{grid-template-columns:minmax(0,1fr)}.x-pin{position:static}}
+
+  /* before and after */
+  .x-report{padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+  .x-sample{margin-top:16px;color:var(--x-mute);font-size:14px}
+  .x-cmp{position:relative;border-radius:22px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;--x:50%}
+  .x-rc{padding:clamp(24px,3.4vw,40px);border-radius:22px}
+  .x-before{background:#1B1B1E;border:1px solid var(--x-line)}
+  .x-after{position:absolute;inset:0;background:#F3EEE4;color:#141210;clip-path:inset(0 0 0 var(--x))}
+  .x-rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px}
+  .x-rh span{color:var(--x-mute)}.x-after .x-rh span{color:#6E675C}
+  .x-score{display:flex;align-items:flex-end;gap:12px;margin:18px 0 20px}
+  .x-score b{font-stretch:66%;font-weight:850;font-size:clamp(96px,10vw,140px);line-height:.8}
+  .x-before .x-score b{color:var(--x-soft)}.x-after .x-score b{color:#B9741C}
+  .x-score span{padding-bottom:10px;font-size:18px}
+  .x-rc ul{list-style:none;margin:0;padding:0}
+  .x-rc li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--x-line)}
+  .x-after li{border-color:rgba(20,18,16,.14)}
+  .x-rc li span{color:var(--x-mute)}.x-after li span{color:#6E675C}
+  .x-rc li em{font-style:normal;font-weight:600;text-align:right}
+  .x-handle{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none}
+  .x-handle::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--x-gold)}
+  .x-handle span{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:var(--x-gold);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .x-handle span::before,.x-handle span::after{content:"";position:absolute;top:18px;width:9px;height:9px;border-top:2.5px solid #141210;border-left:2.5px solid #141210}
+  .x-handle span::before{left:11px;transform:rotate(-45deg)}.x-handle span::after{right:11px;transform:rotate(135deg)}
+  .x-cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .x-cmp:has(input:focus-visible){outline:3px solid var(--x-gold);outline-offset:4px}
+  @media(max-width:860px){.x-report{grid-template-columns:minmax(0,1fr)}}
+
+  /* pack finder */
+  .x-band{background:var(--x-bg2);border-top:1px solid var(--x-line);border-bottom:1px solid var(--x-line)}
+  .x-packsec{padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px)}
+  .x-picker{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+  .x-qs fieldset{border:0;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;transition:opacity .3s}
+  .x-qs legend{grid-column:1/-1;padding:0;margin-bottom:12px;font-weight:700;font-size:19px;color:var(--x-tx)}
+  .x-qs label{display:block;cursor:pointer;position:relative}
+  .x-qs input{position:absolute;opacity:0;width:1px;height:1px}
+  .x-qs label span{display:block;height:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--x-line);background:var(--x-bg);transition:border-color .2s,background .2s,transform .15s}
+  .x-qs label span b{display:block;font-size:17px}
+  .x-qs label span small{display:block;margin-top:3px;color:var(--x-mute);font-size:14px;line-height:1.4}
+  .x-qs label:hover span{border-color:rgba(243,238,228,.35)}
+  .x-qs input:checked+span{border-color:var(--x-gold);background:rgba(230,169,78,.1);box-shadow:inset 0 0 0 1px var(--x-gold)}
+  .x-qs input:checked+span b{color:var(--x-gold2)}
+  .x-qs input:focus-visible+span{outline:3px solid var(--x-gold);outline-offset:3px}
+  .x-qs label:active span{transform:scale(.98)}
+  .x-qs fieldset:disabled{opacity:.3}
+  .x-qs fieldset:disabled label{cursor:default}
+  .x-adultnote{display:none;color:var(--x-gold2);font-size:16px;margin-top:-8px}
+  .x-qs.x-adult .x-adultnote{display:block}
+  .x-card{position:sticky;top:96px;border-radius:22px;padding:clamp(26px,3.4vw,40px);background:var(--x-bg);border:1px solid rgba(230,169,78,.45);box-shadow:0 30px 80px -40px rgba(230,169,78,.35)}
+  .x-your{display:flex;align-items:center;gap:10px;color:var(--x-gold2);font-weight:600;font-size:15px;margin-bottom:8px}
+  .x-tag{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--x-gold);color:#141210;font-size:13px;font-weight:700}
+  .x-tag:empty{display:none}
+  .x-card h3{margin:0;font-size:24px;font-weight:700}
+  .x-price{display:flex;align-items:flex-end;gap:14px;margin:14px 0 6px}
+  .x-price b{font-stretch:66%;font-weight:850;font-size:clamp(84px,9vw,132px);line-height:.82;font-variant-numeric:tabular-nums}
+  .x-price span{color:var(--x-soft);font-size:18px;padding-bottom:8px}
+  .x-per{font-size:19px;font-weight:600}
+  .x-card ul{list-style:none;margin:22px 0 26px;padding:0;border-top:1px solid var(--x-line)}
+  .x-card li{padding:12px 0 12px 30px;border-bottom:1px solid var(--x-line);color:var(--x-soft);position:relative}
+  .x-card li::before{content:"";position:absolute;left:4px;top:20px;width:12px;height:7px;border-left:2px solid var(--x-gold);border-bottom:2px solid var(--x-gold);transform:rotate(-45deg)}
+  .x-card .x-btn{width:100%}
+  .x-fine,.x-fine2{margin-top:14px;color:var(--x-mute);font-size:15px}
+  .x-fine{text-align:center}
+  .x-swap{transition:opacity .22s,transform .22s}
+  .x-swap.x-out{opacity:0;transform:translateY(6px)}
+  .x-all{margin-top:clamp(48px,6vw,80px)}
+  .x-all h3{margin:0 0 10px;font-size:21px}
+  .x-rows a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,2fr) minmax(0,2fr) auto;gap:12px;align-items:center;min-height:64px;padding:10px 6px;border-top:1px solid var(--x-line);text-decoration:none;transition:background .2s,padding .2s}
+  .x-rows a:last-child{border-bottom:1px solid var(--x-line)}
+  .x-rows a:hover{background:rgba(243,238,228,.04);padding-left:14px}
+  .x-rows a.x-hit{background:rgba(230,169,78,.1)}
+  .x-rows b{font-weight:600}
+  .x-rows b small{display:none}
+  .x-rows span{color:var(--x-soft)}
+  .x-rows strong{font-stretch:68%;font-weight:800;font-size:30px;text-align:right}
+  @media(max-width:860px){.x-picker{grid-template-columns:minmax(0,1fr)}.x-card{position:static}}
+  @media(max-width:560px){.x-qs fieldset{grid-template-columns:minmax(0,1fr)}.x-rows a{grid-template-columns:minmax(0,1fr) auto}.x-rows span{display:none}.x-rows b small{display:block;color:var(--x-mute);font-weight:400;font-size:14px}}
+
+  /* what they walk away with */
+  .x-gets{padding-bottom:clamp(64px,9vw,120px)}
+  .x-getlist{list-style:none;counter-reset:g;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .x-getlist li{counter-increment:g;padding:24px 22px 26px;border-radius:18px;border:1px solid var(--x-line);background:linear-gradient(180deg,rgba(230,169,78,.07),transparent 60%)}
+  .x-getlist li::before{content:"0" counter(g);display:block;font-stretch:66%;font-weight:850;font-size:40px;line-height:1;color:var(--x-gold);margin-bottom:16px}
+  .x-getlist b{display:block;font-size:19px;line-height:1.25;margin-bottom:8px}
+  .x-getlist span{display:block;color:var(--x-soft);font-size:16px}
+
+  /* Florida Rain open gyms */
+  .x-rain{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(36px,5vw,64px);padding:clamp(26px,4vw,48px);border-radius:22px;background:var(--x-bg2);border:1px solid rgba(230,169,78,.45)}
+  .x-rain h3{margin:0 0 12px;font-stretch:68%;font-weight:800;font-size:clamp(34px,4vw,54px);line-height:.95}
+  .x-rain p{color:var(--x-soft)}
+  .x-hp{position:absolute;left:-9999px}
+  .x-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .x-fields label span{display:block;font-size:14px;font-weight:600;color:var(--x-soft);margin-bottom:6px}
+  .x-fields input{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--x-line);background:var(--x-bg);color:var(--x-tx);font:inherit}
+  .x-fields input:focus{border-color:var(--x-gold);outline:none;box-shadow:0 0 0 3px rgba(230,169,78,.25)}
+  .x-checks{border:0;margin:16px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .x-checks legend{padding:0;margin-bottom:10px;font-size:14px;font-weight:600;color:var(--x-soft)}
+  .x-checks label{position:relative;cursor:pointer}
+  .x-checks input{position:absolute;opacity:0;width:1px;height:1px}
+  .x-checks span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--x-line)}
+  .x-checks input:checked+span{border-color:var(--x-gold);background:rgba(230,169,78,.12);color:var(--x-gold2)}
+  .x-checks input:focus-visible+span{outline:3px solid var(--x-gold);outline-offset:3px}
+  .x-rainform .x-btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+  .x-formnote{margin-top:10px;font-size:14px;color:var(--x-mute)!important;text-align:center}
+  .x-status{margin-top:10px;font-weight:600;text-align:center}
+  .x-status.x-err{color:#F08A7A}.x-status.x-ok{color:var(--x-gold2)}
+  @media(max-width:860px){.x-rain{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:480px){.x-fields{grid-template-columns:minmax(0,1fr)}}
+
+  /* coach */
+  .x-coach{padding-top:clamp(72px,10vw,140px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:center}
+  .x-coach picture img{border-radius:18px}
+  .x-coach blockquote{margin:0 0 22px;font-size:clamp(24px,2.4vw,32px);line-height:1.25;font-weight:500;letter-spacing:-.01em}
+  .x-creds{list-style:none;margin:26px 0 30px;padding:0}
+  .x-creds li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 0;border-top:1px solid var(--x-line)}
+  .x-creds li:last-child{border-bottom:1px solid var(--x-line)}
+  .x-creds span{color:var(--x-mute)}
+  @media(max-width:860px){.x-coach{grid-template-columns:minmax(0,1fr)}}
+
+  /* team photos, whole and the same height */
+  .x-team{padding-top:clamp(72px,10vw,140px)}
+  .x-duo{display:flex;gap:14px;margin-top:28px}
+  .x-duo figure{margin:0}
+  .x-duo img{width:100%;border-radius:16px}
+  .x-duo .x-a{flex:1.803}.x-duo .x-b{flex:1.01}
+  @media(max-width:640px){.x-duo{flex-direction:column}}
+  .x-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:18px;color:var(--x-mute);font-size:15px}
+
+  /* how it works, app */
+  .x-how,.x-app{padding-top:clamp(72px,10vw,140px)}
+  .x-steps{list-style:none;counter-reset:s;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .x-steps li{counter-increment:s;padding:26px 24px 28px;border-radius:18px;background:var(--x-bg2);border:1px solid var(--x-line)}
+  .x-steps li::before{content:counter(s);display:block;font-stretch:66%;font-weight:850;font-size:56px;line-height:1;color:var(--x-gold);margin-bottom:18px}
+  .x-steps h3{margin:0 0 6px;font-size:21px}
+  .x-steps p{color:var(--x-soft)}
+  @media(max-width:760px){.x-steps{grid-template-columns:minmax(0,1fr)}}
+  .x-appbox{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;padding:clamp(26px,4vw,48px);border-radius:22px;background:var(--x-bg2);border:1px solid var(--x-line)}
+  .x-appbox h2{font-size:clamp(36px,4.4vw,60px);margin-bottom:12px}
+
+  /* questions */
+  .x-faq{padding-top:clamp(72px,10vw,140px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+  .x-faq a.x-tel{font-weight:700;color:var(--x-gold2);text-decoration:none}
+  .x-faq details{border-top:1px solid var(--x-line)}
+  .x-faq details:last-child{border-bottom:1px solid var(--x-line)}
+  .x-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:600;font-size:18px}
+  .x-faq summary::-webkit-details-marker{display:none}
+  .x-faq summary i{flex:none;width:14px;height:14px;position:relative}
+  .x-faq summary i::before,.x-faq summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;background:var(--x-gold)}
+  .x-faq summary i::after{transform:rotate(90deg);transition:transform .3s}
+  .x-faq details[open] summary i::after{transform:rotate(0)}
+  .x-ans{color:var(--x-soft);padding:0 0 22px;max-width:60ch}
+  .x-ans a{text-decoration-color:var(--x-gold)}
+  @media(max-width:820px){.x-faq{grid-template-columns:minmax(0,1fr)}}
+
+  /* close and areas */
+  .x-close{padding-top:clamp(80px,12vw,160px);padding-bottom:clamp(56px,8vw,100px);text-align:center}
+  .x-close h2{font-size:clamp(60px,10vw,150px)}
+  .x-close .x-lead{margin:0 auto 32px}
+  .x-close .x-ctas{justify-content:center}
+  .x-alt{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:15px;color:var(--x-soft)}
+  .x-alt a{text-decoration-color:var(--x-gold);text-underline-offset:4px}
+  .x-areas{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(100px,12vw,140px);border-top:1px solid var(--x-line)}
+  .x-areas h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:8px}
+  .x-arealist{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .x-arealist li{padding:6px 12px;border-radius:999px;border:1px solid var(--x-line);color:var(--x-mute);font-size:14px}
+  .x-arealist li:has(a){border-color:rgba(230,169,78,.5);color:var(--x-tx)}
+  .x-arealist a{text-decoration:none}
+  .x-arealist a:hover{color:var(--x-gold2)}
+
+  /* floating book bar */
+  .x-bar{position:fixed;left:50%;bottom:16px;z-index:30;display:flex;align-items:center;gap:18px;width:min(640px,calc(100% - 24px));padding:10px 10px 10px 22px;border-radius:18px;background:rgba(24,24,26,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--x-line);box-shadow:0 20px 50px -20px rgba(0,0,0,.8);transform:translate(-50%,140%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .x-bar.x-show{transform:translate(-50%,0)}
+  .x-bar p{flex:1;font-size:15px;color:var(--x-soft);line-height:1.35}
+  .x-bar p b{display:block;color:var(--x-tx);font-size:16px}
+  .x-bar .x-btn{min-height:48px;padding:0 20px;font-size:16px}
+
+  /* dribbling ball */
+  .x-ball,.x-shadow{position:fixed;left:0;top:0;z-index:25;pointer-events:none;opacity:0;transition:opacity .4s;will-change:transform}
+  .x-ball{width:54px;height:54px}
+  .x-ball svg{width:100%;height:100%;display:block}
+  .x-shadow{width:54px;height:10px;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(3px)}
+  .x-ball.x-vis,.x-shadow.x-vis{opacity:1}
+  .x-btn.x-landed{animation:x-land .6s cubic-bezier(.2,.8,.2,1)}
+  @keyframes x-land{30%{transform:scale(.94)}60%{transform:scale(1.05)}100%{transform:none}}
+
+  @media (prefers-reduced-motion:no-preference){
+    html{scroll-behavior:smooth}
+    .x-wd>span{animation:x-up .9s cubic-bezier(.2,.8,.2,1) both}
+    .x-wd:nth-child(2)>span{animation-delay:.07s}.x-wd:nth-child(3)>span{animation-delay:.14s}.x-wd:nth-child(4)>span{animation-delay:.21s}.x-wd:nth-child(5)>span{animation-delay:.28s}.x-wd:nth-child(6)>span{animation-delay:.35s}
+    @keyframes x-up{from{transform:translateY(105%)}to{transform:none}}
+    .x-shine::after{animation:x-sweep 1.6s 1s cubic-bezier(.4,0,.2,1) both}
+    @keyframes x-sweep{to{transform:translateX(120%)}}
+  }
+  @supports (animation-timeline:view()){
+    @media (prefers-reduced-motion:no-preference){
+      .x-cover .x-shine{animation:x-grow linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+      @keyframes x-grow{from{transform:scale(.9);filter:brightness(.7)}to{transform:scale(1);filter:none}}
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .x-ball,.x-shadow{display:none}
+    .x *,.x *::before,.x *::after{transition:none!important;animation:none!important}
+  }
+  </style>
 </head>
 <body class="home">
 
@@ -138,88 +396,118 @@
     <a href="/start/" class="btn btn--block">Book now</a>
   </nav>
 
-  <main id="main">
-    <section class="hero ink" data-hero>
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-cred">Florida Rain head coach &middot; St. Pete and all of Pinellas</p>
-            <h1>Build the athlete under the player.</h1>
-            <p>Skills, strength and conditioning for basketball players.</p>
-            <div class="actions">
-              <a href="/start/?path=basketball&amp;format=Semi-private&amp;pack=8" class="btn">Book the 8-pack &middot; $280</a>
-              <a href="/baseline/" class="link">Free movement check</a>
+
+  <main id="main" class="x">
+    <section class="x-w x-hero" data-hero>
+      <h1><span class="x-wd"><span>Build</span></span> <span class="x-wd"><span>the</span></span> <span class="x-wd"><span>athlete</span></span> <span class="x-wd"><span>under</span></span> <span class="x-wd"><span>the</span></span> <span class="x-wd"><span>player.</span></span></h1>
+      <div class="x-row">
+        <p class="x-lead">Skills, strength and conditioning for basketball players across Pinellas County, from the head coach of Florida Rain. We find what's holding your player back, train it, and show you what changed.</p>
+        <div>
+          <div class="x-ctas"><a class="x-btn" href="/baseline/">Get your free movement check</a><a class="x-txt" href="#packs">Find the right plan</a></div>
+          <p class="x-note">Free and online. Get a score out of 8 and what to fix first.</p>
+          <p class="x-extra">Christmas gift idea: <a href="/gift/">give a training pack</a>, printable card included.</p>
+        </div>
+      </div>
+      <figure class="x-cover" id="cover">
+        <div class="x-shine"><picture><source srcset="/images/rain-national-championship.webp" type="image/webp"><img src="/images/rain-national-championship.jpg" width="1206" height="963" fetchpriority="high" decoding="async" alt="Coach Ty Alexander with his Florida Rain players, holding rings and a trophy in front of a US Amateur Basketball National Championship banner."></picture></div>
+        <figcaption><strong>Florida Rain at the US Amateur Basketball National Championship.</strong><span>Coach Ty, far right.</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="x-w x-stats" aria-label="Coaching record">
+      <div class="x-stat"><b data-to="2012" data-plain>2012</b><span>Coaching since</span></div>
+      <div class="x-stat"><b data-to="1000" data-suffix="+">1,000+</b><span>Players trained</span></div>
+      <div class="x-stat"><b data-to="8" data-suffix="+">8+</b><span>Florida Rain teams a year</span></div>
+      <div class="x-stat"><b>Gold</b><span>USA Basketball certified coach</span></div>
+    </section>
+
+    <section class="x-w x-method" id="build">
+      <figure class="x-pin">
+        <picture><source srcset="/images/ty-coaching-sideline.webp" type="image/webp"><img src="/images/ty-coaching-sideline.jpg" width="1056" height="975" loading="lazy" decoding="async" alt="Coach Ty Alexander with a hand on a player&#39;s shoulder, giving instructions on the sideline during a game."></picture>
+        <figcaption>Small adjustments, not yelling.</figcaption>
+      </figure>
+      <div>
+        <div class="x-intro"><h2>Every session builds three things.</h2><p class="x-lead">Strength and conditioning are built into every basketball session, not an extra. That's what building the athlete under the player means, in a group small enough that I see every rep.</p></div>
+        <div class="x-step"><h3>Skills</h3><p>Ball handling, footwork and coordination.</p></div>
+        <div class="x-step"><h3>Strength</h3><p>Power and speed from the ground up.</p></div>
+        <div class="x-step"><h3>Conditioning</h3><p>Still fast in the fourth quarter.</p></div>
+      </div>
+    </section>
+
+    <section class="x-w x-report" id="report">
+      <div>
+        <h2>See what changed.</h2>
+        <p class="x-lead">Session one is a movement check of ankles, knees and hips, scored out of 8. Your last session repeats it. Drag the line to compare.</p>
+        <p class="x-sample">Example card for illustration. Your player's card comes from their own check.</p>
+      </div>
+      <div class="x-cmp" id="cmp">
+        <div class="x-rc x-before"><p class="x-rh"><b>Day one</b><span>Movement check</span></p>
+          <div class="x-score"><b>4</b><span>out of 8</span></div>
+          <ul><li><span>Ankle mobility</span><em>Limited</em></li><li><span>Knee control</span><em>Caves on landing</em></li><li><span>Hip hinge</span><em>Rounds the back</em></li><li><span>Fix first</span><em>Ankles</em></li></ul></div>
+        <div class="x-rc x-after"><p class="x-rh"><b>Last day</b><span>Retest</span></p>
+          <div class="x-score"><b>7</b><span>out of 8</span></div>
+          <ul><li><span>Ankle mobility</span><em>Full range</em></li><li><span>Knee control</span><em>Holds the line</em></li><li><span>Hip hinge</span><em>Clean</em></li><li><span>Next</span><em>Speed off the floor</em></li></ul></div>
+        <div class="x-handle"><span></span></div>
+        <input type="range" id="cmpr" min="0" max="100" value="50" aria-label="Compare day one and last day on the example card">
+      </div>
+    </section>
+
+    <section class="x-w x-gets" id="value">
+      <h2>What your player walks away with.</h2>
+      <ol class="x-getlist">
+        <li><b>A clear starting point</b><span>A movement check in session one, scored out of 8, with what to fix first.</span></li>
+        <li><b>Coaching on every rep</b><span>Groups of 4 players max, or one-on-one, so nothing gets missed.</span></li>
+        <li><b>A stronger, faster body under the skills</b><span>Skills, strength and conditioning in every session.</span></li>
+        <li><b>Proof it worked</b><span>A report card with before and after numbers from the first and last session.</span></li>
+        <li><b>A plan between sessions</b><span>The Coach Ty app with your plan, your score and every session.</span></li>
+      </ol>
+    </section>
+
+    <div class="x-band" id="prices">
+      <section class="x-w x-packsec" id="packs">
+        <h2>Find the right plan.</h2>
+        <p class="x-lead">Answer three quick questions and I'll show you the pack that fits your player. Every pack is listed below too.</p>
+        <div class="x-picker">
+          <form class="x-qs" id="qs" aria-label="Pack finder" onsubmit="return false">
+            <fieldset id="q1"><legend>Who's training?</legend>
+              <label><input type="radio" name="who" value="player" checked><span><b>A basketball player</b><small>Middle school and high school</small></span></label>
+              <label><input type="radio" name="who" value="adult"><span><b>Me, an adult</b><small>Strength and conditioning</small></span></label>
+            </fieldset>
+            <fieldset id="q2"><legend>How do they want to train?</legend>
+              <label><input type="radio" name="fmt" value="semi" checked><span><b>Small group</b><small>2 to 4 players, $35 to $40 a session</small></span></label>
+              <label><input type="radio" name="fmt" value="one"><span><b>One-on-one</b><small>Just your player, $60 to $65 a session</small></span></label>
+            </fieldset>
+            <fieldset id="q3"><legend>How many sessions to start?</legend>
+              <label><input type="radio" name="n" value="8" checked><span><b>8 sessions</b><small>Lowest price per session</small></span></label>
+              <label><input type="radio" name="n" value="4"><span><b>4 sessions</b><small>Try it first</small></span></label>
+            </fieldset>
+            <p class="x-adultnote">Adults train strength and conditioning in a 4-session pack, at your home or gym.</p>
+          </form>
+          <div class="x-card" aria-live="polite">
+            <p class="x-your">Your pack <span class="x-tag" id="tag">Best value</span></p>
+            <div class="x-swap" id="cardbody">
+              <h3 id="pname">Semi-private 8-pack</h3>
+              <div class="x-price"><b id="price">$280</b><span id="count">for 8 sessions</span></div>
+              <p class="x-per" id="per">$35 a session</p>
+              <ul id="perks"><li>Skills, strength and conditioning</li><li>Groups of 2 to 4, never more</li><li>Movement check in your first session</li><li>Report card with before and after numbers</li></ul>
+              <a class="x-btn" id="book" href="/start/?path=basketball&amp;format=Semi-private&amp;pack=8">Book the 8-pack</a>
+              <p class="x-fine">Use your sessions within 10 weeks. No payment to book.</p>
             </div>
-            <p class="reassure">Semi-private, 2 to 4 players. $35 a session. No payment now.</p>
-            <p class="hero-try"><svg class="h-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Not ready for 8? <a href="/start/?path=basketball&amp;format=Semi-private&amp;pack=4">Try 4 for $160</a>.</span></p>
-            <p class="hero-gift">Christmas gift idea: <a href="/gift/">give a training pack</a>, printable card included.</p>
-            <p class="hero-adult">Training for yourself? <a href="/strength/">Adult strength and conditioning</a>, 4 sessions for $200.</p>
-            <ul class="hero-contact" aria-label="Contact Coach Ty">
-              <li><a href="sms:+17273006573"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Text Ty</a></li>
-              <li><a href="https://www.instagram.com/coachtyrellalexander" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</a></li>
-              <li><a href="https://www.instagram.com/floridarainhoops" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5v17M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Florida Rain</a></li>
-            </ul>
-          </div>
-          <div class="hero-media hero-media--court">
-            <picture>
-              <source srcset="/images/rain-national-championship.webp" type="image/webp">
-              <img src="/images/rain-national-championship.jpg" width="1206" height="963" fetchpriority="high" decoding="async"
-                   alt="Coach Ty Alexander with his Florida Rain players, holding rings and a trophy in front of a US Amateur Basketball National Championship banner.">
-            </picture>
-            <span class="fade" aria-hidden="true"></span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="h-bar" aria-label="Coaching record">
-      <div class="wrap">
-        <ul class="h-bar-list">
-          <li><b>2012</b><span>Coaching since</span></li>
-          <li><b>1,000+</b><span>Players trained</span></li>
-          <li><b>8+</b><span>Teams a year</span></li>
-          <li><b>Gold</b><span>USA Basketball coach</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section h-prices" id="prices">
-      <div class="wrap"><div class="inner">
-        <h2>Pick your training.</h2>
-        <div class="h-cards">
-          <a class="h-card" href="/start/?path=basketball&amp;format=Semi-private&amp;pack=4">
-            <span class="h-card-tag">Try it first</span>
-            <span class="h-card-title">Semi-private 4-pack</span>
-            <span class="h-price"><b>$160</b> 4 sessions</span>
-            <span class="h-card-body">$40 a session. 4 players max per group.</span>
-            <span class="btn btn--block">Book the 4-pack</span>
-          </a>
-          <a class="h-card h-card--top ink" href="/start/?path=basketball&amp;format=Semi-private&amp;pack=8">
-            <span class="h-card-tag">Best value</span>
-            <span class="h-card-title">Semi-private 8-pack</span>
-            <span class="h-price"><b>$280</b> 8 sessions</span>
-            <span class="h-card-body">$35 a session. 4 players max per group.</span>
-            <span class="h-card-list">
-              <span><svg class="h-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Skills, strength and conditioning</span>
-              <span><svg class="h-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Movement check in your first session</span>
-              <span><svg class="h-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Report card with before and after numbers</span>
-            </span>
-            <span class="btn btn--block">Book the 8-pack</span>
-            <span class="h-fine">Use your 8 sessions within 10 weeks.</span>
-          </a>
-          <a class="h-card" href="/start/?path=basketball&amp;format=One-on-one&amp;pack=4">
-            <span class="h-card-tag">Limited spots</span>
-            <span class="h-card-title">One-on-one</span>
-            <span class="h-price"><b>$260</b> 4 sessions</span>
-            <span class="h-card-body">$65 a session. Or 8 for $480, $60 a session, used within 10 weeks.</span>
-            <span class="btn btn--block">Book one-on-one</span>
-          </a>
+        <div class="x-all">
+          <h3>Every pack</h3>
+          <div class="x-rows" id="allrows">
+            <a href="/start/?path=basketball&amp;format=Semi-private&amp;pack=8" data-k="semi8" class="x-hit"><b>Semi-private 8-pack<small>$35 a session</small></b><span>8 sessions</span><span>$35 a session</span><strong>$280</strong></a>
+            <a href="/start/?path=basketball&amp;format=Semi-private&amp;pack=4" data-k="semi4"><b>Semi-private 4-pack<small>$40 a session</small></b><span>4 sessions</span><span>$40 a session</span><strong>$160</strong></a>
+            <a href="/start/?path=basketball&amp;format=One-on-one&amp;pack=8" data-k="one8"><b>One-on-one 8-pack<small>$60 a session</small></b><span>8 sessions</span><span>$60 a session</span><strong>$480</strong></a>
+            <a href="/start/?path=basketball&amp;format=One-on-one&amp;pack=4" data-k="one4"><b>One-on-one 4-pack<small>$65 a session</small></b><span>4 sessions</span><span>$65 a session</span><strong>$260</strong></a>
+            <a href="/start/?path=strength" data-k="str4"><b>Adult strength 4-pack<small>$50 a session</small></b><span>4 sessions</span><span>$50 a session</span><strong>$200</strong></a>
+          </div>
+          <p class="x-fine2">Packs only, no single sessions. Use your sessions within 10 weeks. No payment to book.</p>
         </div>
-        <p class="h-swipe" aria-hidden="true">Swipe to compare packs &rarr;</p>
-        <p class="h-adults">Training an adult? <a href="/start/?path=strength" class="link">Strength and conditioning 4-pack, $200</a>, at your home or gym.</p>
-        <p class="h-note">St. Pete gym or in-home, location confirmed when you book. No payment now.</p>
-      </div></div>
-    </section>
+      </section>
+    </div>
 
     <section class="section h-videos ink" id="videos" aria-labelledby="videos-h" hidden>
       <div class="wrap"><div class="inner">
@@ -235,220 +523,141 @@
       </div></div>
     </section>
 
-    <section class="section h-build ink" id="build">
-      <div class="wrap"><div class="inner">
-        <div class="h-split">
-          <div>
-            <h2>Every session builds three things.</h2>
-            <ol class="h-build-list">
-              <li><b>Skills</b><span>Ball handling, footwork and coordination.</span></li>
-              <li><b>Strength</b><span>Power and speed from the ground up.</span></li>
-              <li><b>Conditioning</b><span>Still fast in the fourth quarter.</span></li>
-            </ol>
-            <div class="actions"><a href="/start/?path=basketball&amp;format=Semi-private" class="btn">Book semi-private</a></div>
-          </div>
-          <figure class="h-photo"><picture><source srcset="/images/ty-coaching-sideline.webp" type="image/webp"><img src="/images/ty-coaching-sideline.jpg" width="1056" height="975" loading="lazy" decoding="async" alt="Coach Ty Alexander with a hand on a player&#39;s shoulder, giving instructions on the sideline during a game."></picture></figure>
-        </div>
-      </div></div>
-    </section>
-
-    <section class="section h-proof" id="proof">
-      <div class="wrap"><div class="inner">
-        <div class="h-proof-head">
-          <h2>Head coach with Florida Rain.</h2>
-          <p>Athlete turned coach. I coach through form and small adjustments, not yelling.</p>
-        </div>
-        <ul class="h-creds" aria-label="Credentials">
-          <li><b>Head Coach, Florida Rain</b><span>Coaching since 2012</span></li>
+    <section class="x-w x-coach" id="proof">
+      <picture><source srcset="/images/rain-timeout-clipboard.webp" type="image/webp"><img src="/images/rain-timeout-clipboard.jpg" width="1100" height="1031" loading="lazy" decoding="async" alt="Coach Ty Alexander holding a clipboard and talking to Florida Rain players during a timeout."></picture>
+      <div>
+        <h2>Head coach with Florida Rain.</h2>
+        <blockquote>Athlete turned coach. I coach through form and small adjustments, and I lead by example.</blockquote>
+        <ul class="x-creds" aria-label="Credentials">
+          <li><b>Head coach, Florida Rain</b><span>Coaching since 2012</span></li>
           <li><b>1,000+ kids trained</b><span>At least 8 teams every year</span></li>
           <li><b>USA Basketball Gold Coach</b><span>Certified</span></li>
           <li><b>CPR and First Aid</b><span>Certified</span></li>
           <li><b>Former assistant varsity coach</b><span>Liberty Commons, Fort Collins, 2019 to 2020</span></li>
         </ul>
-        <div class="h-mosaic">
-          <figure class="h-photo h-photo--big"><picture><source srcset="/images/ty-sideline-huddle.webp" type="image/webp"><img src="/images/ty-sideline-huddle.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="Coach Ty Alexander talking a Florida Rain player through the next play on the bench."></picture></figure>
-          <figure class="h-photo"><picture><source srcset="/images/rain-timeout-clipboard.webp" type="image/webp"><img src="/images/rain-timeout-clipboard.jpg" width="1100" height="1031" loading="lazy" decoding="async" alt="Coach Ty Alexander holding a clipboard and talking to Florida Rain players during a timeout."></picture></figure>
-          <figure class="h-photo"><picture><source srcset="/images/ty-coach-ty-huddle.webp" type="image/webp"><img src="/images/ty-coach-ty-huddle.jpg" width="1206" height="1194" loading="lazy" decoding="async" alt="Coach Ty Alexander, seen from behind in a Coach Ty hoodie, watching his team huddle on the court."></picture></figure>
-        </div>
-        <div class="actions h-proof-cta">
-          <a href="/start/?path=basketball&amp;format=Semi-private" class="btn">Train with Ty</a>
-          <a href="/about/" class="link">More about Ty</a>
-        </div>
-      </div></div>
-    </section>
-
-    <section class="h-team ink" id="team" aria-labelledby="team-h">
-      <div class="h-team-strip">
-        <figure><picture><source srcset="/images/rain-huddle-wide.webp" type="image/webp"><img src="/images/rain-huddle-wide.jpg" width="1100" height="610" loading="lazy" decoding="async" alt="Florida Rain players gathered around Coach Ty Alexander on the court between games."></picture></figure>
-        <figure><picture><source srcset="/images/rain-team-orange-gym.webp" type="image/webp"><img src="/images/rain-team-orange-gym.jpg" width="1100" height="784" loading="lazy" decoding="async" alt="Coach Ty Alexander standing with a Florida Rain team in their black and pink uniforms."></picture></figure>
-        <figure><picture><source srcset="/images/rain-team-villages.webp" type="image/webp"><img src="/images/rain-team-villages.jpg" width="1100" height="806" loading="lazy" decoding="async" alt="Coach Ty Alexander holding a basketball beside a Florida Rain team in white jerseys."></picture></figure>
-      </div>
-      <div class="wrap">
-        <div class="h-team-copy">
-          <p class="h-team-kicker">Build the athlete under the player.</p>
-          <h2 id="team-h">Every player trains like part of a team.</h2>
-          <p>I coach at least 8 Florida Rain teams a year. The same standards come to every session.</p>
-          <div class="h-team-links">
-            <a href="https://www.instagram.com/floridarainhoops" rel="noopener" class="link">Follow @floridarainhoops</a>
-            <a href="https://www.instagram.com/coachtyrellalexander" rel="noopener" class="link">Follow Coach Ty</a>
-          </div>
-        </div>
+        <div class="x-ctas"><a class="x-btn" href="#packs">Train with Ty</a><a class="x-txt" href="/about/">More about Ty</a></div>
       </div>
     </section>
 
-    <section class="section h-how" id="how">
-      <div class="wrap"><div class="inner">
-        <h2>How it works.</h2>
-        <ol class="h-steps">
-          <li><h3>Pick a day</h3><p>Takes 30 seconds. I text you to confirm.</p></li>
-          <li><h3>Get your check</h3><p>Session one tests ankles, knees and hips.</p></li>
-          <li><h3>Train and retest</h3><p>Your last session, we see what changed.</p></li>
-        </ol>
-      </div></div>
-    </section>
-
-    <section class="section h-app" id="app">
-      <div class="wrap"><div class="inner">
-        <h2>Your training comes home with you.</h2>
-        <p>Every basketball pack comes with the Coach Ty app &mdash; your plan, your movement score, and every session on your phone between workouts. Everyday athletes use the same app for strength and conditioning. Same method, same standard.</p>
-        <div class="actions">
-          <a href="https://coach-ty-app.vercel.app/demo" class="btn">Preview the app</a>
-          <a href="https://coach-ty-app.vercel.app/login" class="link">Member log in</a>
+    <section class="x-w x-team" id="team">
+      <h2>Every player trains like part of a team.</h2>
+      <p class="x-lead">I coach at least 8 Florida Rain teams a year. The same standards come to every session.</p>
+      <div class="x-duo">
+        <figure class="x-a"><picture><source srcset="/images/rain-huddle-wide.webp" type="image/webp"><img src="/images/rain-huddle-wide.jpg" width="1100" height="610" loading="lazy" decoding="async" alt="Florida Rain players gathered around Coach Ty Alexander on the court between games."></picture></figure>
+        <figure class="x-b"><picture><source srcset="/images/ty-coach-ty-huddle.webp" type="image/webp"><img src="/images/ty-coach-ty-huddle.jpg" width="1206" height="1194" loading="lazy" decoding="async" alt="Coach Ty Alexander, seen from behind in a Coach Ty hoodie, watching his team huddle on the court."></picture></figure>
+      </div>
+      <div class="x-rain" id="rain">
+        <div>
+          <h3>Florida Rain open gyms and tournaments.</h3>
+          <p>Open gyms start in February, and tournaments start in March. Tell me your player is interested and I'll text you the dates. I share the location after you sign up.</p>
         </div>
-      </div></div>
-    </section>
-
-    <section class="h-check ink" id="check">
-      <div class="wrap">
-        <div class="h-check-inner">
-          <div>
-            <h2>Not sure where to start?</h2>
-            <p>Take the free movement check. Get a score out of 8 and what to fix first.</p>
+        <form class="x-rainform" id="rainForm" name="rain-interest" method="POST" data-netlify="true" netlify-honeypot="company" novalidate><input type="hidden" name="source" value=""><input type="hidden" name="landing" value="">
+          <input type="hidden" name="form-name" value="rain-interest">
+          <p class="x-hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <div class="x-fields">
+            <label><span>Parent's name</span><input name="name" autocomplete="name" required></label>
+            <label><span>Mobile number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label><span>Player's name</span><input name="player"></label>
+            <label><span>Player's grade</span><input name="grade" inputmode="numeric"></label>
           </div>
-          <a href="/baseline/" class="btn">Take the free check</a>
+          <fieldset class="x-checks"><legend>Interested in</legend>
+            <label><input type="checkbox" name="interest" value="Open gyms" checked><span>Open gyms</span></label>
+            <label><input type="checkbox" name="interest" value="Tournament team"><span>Tournament team</span></label>
+          </fieldset>
+          <button class="x-btn" type="submit">Keep me posted</button>
+          <p class="x-formnote">Just me texting you. No payment.</p>
+          <p class="x-status" id="rainStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="x-foot"><span>Follow the teams on Instagram.</span><span><a class="x-txt" href="https://www.instagram.com/floridarainhoops" rel="noopener">@floridarainhoops</a>&nbsp;&nbsp;&nbsp;<a class="x-txt" href="https://www.instagram.com/coachtyrellalexander" rel="noopener">@coachtyrellalexander</a></span></div>
+    </section>
+
+    <section class="x-w x-how" id="how">
+      <h2>How it works.</h2>
+      <ol class="x-steps">
+        <li><h3>Pick a day</h3><p>It takes 30 seconds. I text you to confirm.</p></li>
+        <li><h3>Get your check</h3><p>Session one tests ankles, knees and hips, and gives a score out of 8.</p></li>
+        <li><h3>Train and retest</h3><p>In your last session we retest, so you see what changed.</p></li>
+      </ol>
+    </section>
+
+    <section class="x-w x-app" id="app">
+      <div class="x-appbox">
+        <div>
+          <h2>Your training comes home with you.</h2>
+          <p class="x-lead">Every basketball pack comes with the Coach Ty app: your plan, your movement score and every session on your phone between workouts.</p>
         </div>
+        <div class="x-ctas"><a class="x-btn" href="https://coach-ty-app.vercel.app/demo">Preview the app</a><a class="x-txt" href="https://coach-ty-app.vercel.app/login">Member log in</a></div>
       </div>
     </section>
 
-    <section class="section h-faq" id="faq">
-      <div class="wrap"><div class="inner">
-        <div class="h-faq-grid">
-          <div class="h-faq-side">
-            <h2>Straight answers.</h2>
-            <p>Still have a question? Text me.</p>
-            <a class="h-text" href="sms:+17273006573">(727) 300-6573</a>
-          </div>
-          <div class="faq">
-            <details>
-              <summary>Do I need to be an athlete to train with you?</summary>
-              <div class="faq-body">No. You need to want to move well and train hard. We start from where you are today and build strength, mobility and conditioning from there.</div>
-            </details>
-            <details>
-              <summary>Where are you located?</summary>
-              <div class="faq-body">I'm based in St. Pete and serve all of Pinellas County. Sessions are at a St. Pete gym or in your home, and I confirm the location when you book. Adults can also train at their own gym.</div>
-            </details>
-            <details>
-              <summary>How much does coaching cost?</summary>
-              <div class="faq-body">Everything comes in packs. Semi-private basketball for 2 to 4 players is 8 sessions for $280 ($35 a session) or 4 for $160. One-on-one is 4 sessions for $260 or 8 for $480. Strength and conditioning is a 4-pack: 4 sessions for $200.</div>
-            </details>
-            <details>
-              <summary>How do I start?</summary>
-              <div class="faq-body">Tap <a href="/start/" class="link">Book now</a>, pick basketball or strength, choose a day and I'll text you to confirm. It takes about 30 seconds and there's no payment on the page.</div>
-            </details>
-            <details>
-              <summary>What should my player bring?</summary>
-              <div class="faq-body">Basketball shoes and water. I bring the equipment.</div>
-            </details>
-            <details>
-              <summary>What ages do you train?</summary>
-              <div class="faq-body">I coach middle school and high school players, and adults train with me in strength and conditioning. Tell me the player's age and level when you book.</div>
-            </details>
-            <details>
-              <summary>How long do we have to use a pack?</summary>
-              <div class="faq-body">Use an 8-pack within 10 weeks. That keeps training steady enough to see real change between the first and last session.</div>
-            </details>
-            <details>
-              <summary>What if we need to reschedule or cancel?</summary>
-              <div class="faq-body">Text me as early as you can and we'll find another time. I go over the details when you book.</div>
-            </details>
-          </div>
-        </div>
-      </div></div>
-    </section>
-
-    <section class="h-final ink">
-      <figure class="h-final-bg" aria-hidden="true"><picture><source srcset="/images/rain-timeout-clipboard.webp" type="image/webp"><img src="/images/rain-timeout-clipboard.jpg" width="1100" height="1031" loading="lazy" decoding="async" alt=""></picture></figure>
-      <div class="wrap">
-        <h2>Claim your spot.</h2>
-        <p>Groups max out at 4 players. Pick a day and I'll text you to confirm.</p>
-        <div class="actions">
-          <a href="/start/?path=basketball&amp;format=Semi-private&amp;pack=8" class="btn">Book the 8-pack &middot; $280</a>
-        </div>
-        <ul class="h-final-alt">
-          <li><a href="/start/?path=basketball&amp;format=Semi-private&amp;pack=4">Semi-private 4-pack, $160</a></li>
-          <li><a href="/start/?path=basketball&amp;format=One-on-one&amp;pack=4">One-on-one 4-pack, $260</a></li>
-          <li><a href="/start/?path=strength">Strength 4-pack, $200</a></li>
-          <li><a href="/baseline/">Free movement check</a></li>
-        </ul>
+    <section class="x-w x-faq" id="faq">
+      <div><h2>Straight answers.</h2><p class="x-lead">Still have a question? Text me at <a class="x-tel" href="sms:+17273006573">(727) 300-6573</a>.</p></div>
+      <div>
+        <details><summary>Do I need to be an athlete to train with you?<i></i></summary><p class="x-ans">No. You need to want to move well and train hard. We start from where you are today and build strength, mobility and conditioning from there.</p></details>
+        <details><summary>Where are you located?<i></i></summary><p class="x-ans">I'm based in St. Pete and serve all of Pinellas County. Sessions are at a St. Pete gym or in your home, and I confirm the location when you book. Adults can also train at their own gym.</p></details>
+        <details><summary>How much does coaching cost?<i></i></summary><p class="x-ans">Everything comes in packs. Semi-private basketball for 2 to 4 players is 8 sessions for $280 ($35 a session) or 4 for $160. One-on-one is 4 sessions for $260 or 8 for $480. Strength and conditioning is a 4-pack: 4 sessions for $200.</p></details>
+        <details><summary>How do I start?<i></i></summary><p class="x-ans">Tap <a href="/start/">Book now</a>, pick basketball or strength, choose a day and I'll text you to confirm. It takes about 30 seconds and there's no payment on the page.</p></details>
+        <details><summary>What should my player bring?<i></i></summary><p class="x-ans">Basketball shoes and water. I bring the equipment.</p></details>
+        <details><summary>What ages do you train?<i></i></summary><p class="x-ans">I coach middle school and high school players, and adults train with me in strength and conditioning. Tell me the player's age and level when you book.</p></details>
+        <details><summary>How long do we have to use a pack?<i></i></summary><p class="x-ans">Use an 8-pack within 10 weeks. That keeps training steady enough to see real change between the first and last session.</p></details>
+        <details><summary>What if we need to reschedule or cancel?<i></i></summary><p class="x-ans">Text me as early as you can and we'll find another time. I go over the details when you book.</p></details>
       </div>
     </section>
 
-    <section class="section h-areas" id="areas">
-      <div class="wrap"><div class="inner">
-        <h2>Areas we serve.</h2>
-        <p>Based in St. Pete, serving all of Pinellas County.</p>
-        <ul class="h-area-list">
-          <li>Belleair</li>
-          <li>Belleair Beach</li>
-          <li>Belleair Bluffs</li>
-          <li>Belleair Shore</li>
-          <li><a href="/basketball-training-clearwater/">Clearwater</a></li>
-          <li><a href="/basketball-training-dunedin/">Dunedin</a></li>
-          <li>East Lake</li>
-          <li>Gulfport</li>
-          <li>Indian Rocks Beach</li>
-          <li>Indian Shores</li>
-          <li>Kenneth City</li>
-          <li><a href="/basketball-training-largo/">Largo</a></li>
-          <li>Lealman</li>
-          <li>Madeira Beach</li>
-          <li>North Redington Beach</li>
-          <li><a href="/basketball-training-oldsmar/">Oldsmar</a></li>
-          <li><a href="/basketball-training-palm-harbor/">Palm Harbor</a></li>
-          <li>Pinellas Park</li>
-          <li>Redington Beach</li>
-          <li>Redington Shores</li>
-          <li><a href="/basketball-training-safety-harbor/">Safety Harbor</a></li>
-          <li><a href="/basketball-training-seminole/">Seminole</a></li>
-          <li>South Pasadena</li>
-          <li>St. Pete Beach</li>
-          <li><a href="/basketball-training-st-petersburg/">St. Petersburg</a></li>
-          <li>Tarpon Springs</li>
-          <li>Tierra Verde</li>
-          <li>Treasure Island</li>
-        </ul>
-      </div></div>
-    </section>
-  </main>
-
-  <div class="sticky-cta h-sticky m-bar ink">
-    <button type="button" class="btn btn--block" data-sheet-open aria-controls="mSheet" aria-expanded="false">Book a pack &middot; from $160</button>
-    <a href="sms:+17273006573" class="btn btn--outline h-sticky-text">Text Ty</a>
-  </div>
-  <div class="m-sheet" id="mSheet" hidden>
-    <div class="m-sheet-scrim" data-sheet-close></div>
-    <div class="m-sheet-panel ink" role="dialog" aria-modal="true" aria-labelledby="mSheetH">
-      <div class="m-sheet-grab" aria-hidden="true"></div>
-      <div class="m-sheet-top"><h2 class="m-sheet-h" id="mSheetH">Pick your pack.</h2><button type="button" class="m-sheet-x" data-sheet-close aria-label="Close">&times;</button></div>
-      <ul class="m-packs">
-        <li><a class="m-pack m-pack--top" href="/start/?path=basketball&amp;format=Semi-private&amp;pack=8"><span class="m-pack-tag">Best value</span><span class="m-pack-name">Semi-private 8-pack</span><span class="m-pack-sub">8 sessions, $35 each</span><span class="m-pack-price">$280</span></a></li>
-        <li><a class="m-pack" href="/start/?path=basketball&amp;format=Semi-private&amp;pack=4"><span class="m-pack-tag">Try it first</span><span class="m-pack-name">Semi-private 4-pack</span><span class="m-pack-sub">4 sessions, $40 each</span><span class="m-pack-price">$160</span></a></li>
-        <li><a class="m-pack" href="/start/?path=basketball&amp;format=One-on-one&amp;pack=4"><span class="m-pack-tag">Limited spots</span><span class="m-pack-name">One-on-one 4-pack</span><span class="m-pack-sub">Or 8 for $480</span><span class="m-pack-price">$260</span></a></li>
-        <li><a class="m-pack" href="/start/?path=strength"><span class="m-pack-tag">For adults</span><span class="m-pack-name">Strength 4-pack</span><span class="m-pack-sub">4 sessions, $50 each</span><span class="m-pack-price">$200</span></a></li>
+    <section class="x-w x-close" id="close">
+      <h2>Claim your spot.</h2>
+      <p class="x-lead">Groups max out at 4 players. Pick a day and I'll text you to confirm.</p>
+      <div class="x-ctas"><a class="x-btn" id="goal" href="/start/">Pick my first day</a><a class="x-txt" href="/baseline/">Free movement check</a></div>
+      <ul class="x-alt">
+        <li><a href="/start/?path=basketball&amp;format=Semi-private&amp;pack=4">Semi-private 4-pack, $160</a></li>
+        <li><a href="/start/?path=basketball&amp;format=One-on-one&amp;pack=4">One-on-one 4-pack, $260</a></li>
+        <li><a href="/start/?path=strength">Strength 4-pack, $200</a></li>
       </ul>
-      <p class="m-sheet-note">No payment now.</p>
+    </section>
+
+    <section class="x-w x-areas" id="areas">
+      <h2>Areas we serve.</h2>
+      <p class="x-lead">Based in St. Pete, serving all of Pinellas County.</p>
+      <ul class="x-arealist">
+        <li>Belleair</li>
+        <li>Belleair Beach</li>
+        <li>Belleair Bluffs</li>
+        <li>Belleair Shore</li>
+        <li><a href="/basketball-training-clearwater/">Clearwater</a></li>
+        <li><a href="/basketball-training-dunedin/">Dunedin</a></li>
+        <li>East Lake</li>
+        <li>Gulfport</li>
+        <li>Indian Rocks Beach</li>
+        <li>Indian Shores</li>
+        <li>Kenneth City</li>
+        <li><a href="/basketball-training-largo/">Largo</a></li>
+        <li>Lealman</li>
+        <li>Madeira Beach</li>
+        <li>North Redington Beach</li>
+        <li><a href="/basketball-training-oldsmar/">Oldsmar</a></li>
+        <li><a href="/basketball-training-palm-harbor/">Palm Harbor</a></li>
+        <li>Pinellas Park</li>
+        <li>Redington Beach</li>
+        <li>Redington Shores</li>
+        <li><a href="/basketball-training-safety-harbor/">Safety Harbor</a></li>
+        <li><a href="/basketball-training-seminole/">Seminole</a></li>
+        <li>South Pasadena</li>
+        <li>St. Pete Beach</li>
+        <li><a href="/basketball-training-st-petersburg/">St. Petersburg</a></li>
+        <li>Tarpon Springs</li>
+        <li>Tierra Verde</li>
+        <li>Treasure Island</li>
+      </ul>
+    </section>
+
+    <div class="x-ball" id="ball" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><radialGradient id="ballg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><circle cx="50" cy="50" r="47" fill="#E07A2E"/><circle cx="50" cy="50" r="47" fill="url(#ballg)"/><g fill="none" stroke="#2a1608" stroke-width="3.2"><path d="M50 3v94M3 50h94"/><path d="M18 14c14 12 18 26 18 36s-4 24-18 36"/><path d="M82 14C68 26 64 40 64 50s4 24 18 36"/></g></svg></div>
+    <div class="x-shadow" id="shadow" aria-hidden="true"></div>
+    <div class="x-bar" id="bar" aria-hidden="true">
+      <p><b>Not sure which plan fits?</b>Three quick questions and I'll point you to it.</p>
+      <a class="x-btn" href="#packs" tabindex="-1">Find my plan</a>
     </div>
-  </div>
+  </main>
 
   <footer class="site-footer ink">
     <div class="wrap">
@@ -469,7 +678,6 @@
         </nav>
         <ul aria-label="Contact">
           <li><a href="tel:+17273006573">(727) 300-6573</a></li>
-          <li><a href="mailto:ty@tyalexandermedia.com">ty@tyalexandermedia.com</a></li>
           <li><span>Pinellas County, FL</span></li>
         </ul>
       </div>
@@ -477,6 +685,151 @@
     </div>
   </footer>
 
+  <script>
+  (function () {
+    'use strict';
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var $ = function (id) { return document.getElementById(id); };
+    var money = function (n) { return '$' + n.toLocaleString('en-US'); };
+    var packs = {
+      semi8: { name: 'Semi-private 8-pack', n: 8, p: 280, per: 35, url: '/start/?path=basketball&format=Semi-private&pack=8', tag: 'Best value', cta: 'Book the 8-pack', perks: ['Skills, strength and conditioning', 'Groups of 2 to 4, never more', 'Movement check in your first session', 'Report card with before and after numbers'] },
+      semi4: { name: 'Semi-private 4-pack', n: 4, p: 160, per: 40, url: '/start/?path=basketball&format=Semi-private&pack=4', tag: 'Try it first', cta: 'Book the 4-pack', perks: ['Skills, strength and conditioning', 'Groups of 2 to 4, never more', 'Movement check in your first session'] },
+      one8: { name: 'One-on-one 8-pack', n: 8, p: 480, per: 60, url: '/start/?path=basketball&format=One-on-one&pack=8', tag: '', cta: 'Book one-on-one, 8 sessions', perks: ['Every rep coached one-on-one', 'Movement check in your first session', 'Report card with before and after numbers'] },
+      one4: { name: 'One-on-one 4-pack', n: 4, p: 260, per: 65, url: '/start/?path=basketball&format=One-on-one&pack=4', tag: 'Limited spots', cta: 'Book one-on-one, 4 sessions', perks: ['Every rep coached one-on-one', 'Movement check in your first session'] },
+      str4: { name: 'Adult strength 4-pack', n: 4, p: 200, per: 50, url: '/start/?path=strength', tag: 'For adults', cta: 'Book the strength 4-pack', perks: ['Strength and conditioning for adults', 'At your home or gym', 'Same method and standard as the players'] }
+    };
+
+    function tween(el, from, to, ms, show) {
+      if (reduce || from === to || !window.requestAnimationFrame) { el.textContent = show(to); return; }
+      var t0 = performance.now();
+      var step = function (t) { var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = show(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+
+    /* pack finder */
+    var form = $('qs');
+    if (form) {
+      var shown = 280;
+      var val = function (name) { var c = form.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ''; };
+      var pick = function (animate) {
+        var adult = val('who') === 'adult';
+        $('q2').disabled = adult; $('q3').disabled = adult;
+        form.classList.toggle('x-adult', adult);
+        var key = adult ? 'str4' : val('fmt') + val('n');
+        var d = packs[key] || packs.semi8;
+        document.querySelectorAll('#allrows a').forEach(function (a) { a.classList.toggle('x-hit', a.getAttribute('data-k') === key); });
+        var body = $('cardbody');
+        var fill = function () {
+          $('pname').textContent = d.name; $('tag').textContent = d.tag;
+          $('count').textContent = 'for ' + d.n + ' sessions';
+          $('per').textContent = money(d.per) + ' a session';
+          $('perks').innerHTML = d.perks.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+          $('book').href = d.url; $('book').textContent = d.cta;
+          body.classList.remove('x-out');
+          tween($('price'), shown, d.p, 500, money); shown = d.p;
+        };
+        if (!animate || reduce) { fill(); return; }
+        body.classList.add('x-out'); setTimeout(fill, 180);
+      };
+      form.addEventListener('change', function () { pick(true); });
+      pick(false);
+    }
+
+    /* Florida Rain interest form: Netlify Forms on the live site, sends nothing anywhere else */
+    var rf = $('rainForm');
+    if (rf) {
+      rf.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var st = $('rainStatus'), btn = rf.querySelector('button');
+        st.className = 'x-status';
+        if (!rf.checkValidity()) { st.textContent = 'Add your name and mobile number.'; st.className = 'x-status x-err'; var bad = rf.querySelector(':invalid'); if (bad) bad.focus(); return; }
+        var first = (rf.elements.name.value.trim().split(' ')[0]) || 'there';
+        var done = function () { rf.querySelectorAll('input,button').forEach(function (i) { i.disabled = true; }); st.textContent = 'Thanks, ' + first + '. I\'ll text you the dates and the location.'; st.className = 'x-status x-ok'; };
+        if (!/(^|\.)coachtyalexander\.com$/.test(location.hostname)) { done(); return; }
+        btn.disabled = true;
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(rf)).toString() })
+          .then(function (res) { if (!res.ok) throw new Error(res.status); done(); })
+          .catch(function () { btn.disabled = false; st.textContent = "That didn't send. Try again, or text me at (727) 300-6573."; st.className = 'x-status x-err'; });
+      });
+    }
+
+    /* before and after slider */
+    var cmp = $('cmp'), r = $('cmpr');
+    if (cmp && r) {
+      var setX = function (v) { cmp.style.setProperty('--x', v + '%'); };
+      var touched = false;
+      r.addEventListener('input', function () { touched = true; setX(r.value); });
+      if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (!es[0].isIntersecting) return; io.disconnect();
+          var t0 = null;
+          var go = function (t) {
+            if (touched) return;
+            if (t0 === null) t0 = t;
+            var k = Math.min(1, (t - t0) / 1400), v = 50 + 38 * Math.sin(k * Math.PI * 1.5) * (1 - k * .6);
+            setX(v.toFixed(1)); r.value = v;
+            if (k < 1) requestAnimationFrame(go); else { setX(50); r.value = 50; }
+          };
+          requestAnimationFrame(go);
+        }, { threshold: .6 });
+        io.observe(cmp);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      /* stats count up once */
+      var statObs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target, to = +el.getAttribute('data-to'), suf = el.getAttribute('data-suffix') || '', plain = el.hasAttribute('data-plain');
+          tween(el, plain ? to - 14 : 0, to, 1100, function (n) { return (plain ? String(n) : n.toLocaleString('en-US')) + suf; });
+          statObs.unobserve(el);
+        });
+      }, { threshold: .6 });
+      document.querySelectorAll('.x-stat b[data-to]').forEach(function (el) { statObs.observe(el); });
+
+      /* method words light up as they pass the middle */
+      var stepObs = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('x-on', e.isIntersecting); }); }, { rootMargin: '-45% 0px -45% 0px' });
+      document.querySelectorAll('.x-step').forEach(function (el) { stepObs.observe(el); });
+
+      /* booking bar after the cover, hidden at the packs and the end */
+      var bar = $('bar'), pastCover = false, atPacks = false, atEnd = false;
+      var setBar = function () { var on = pastCover && !atPacks && !atEnd; bar.classList.toggle('x-show', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true'); bar.querySelector('a').tabIndex = on ? 0 : -1; };
+      new IntersectionObserver(function (es) { var e = es[0]; pastCover = !e.isIntersecting && e.boundingClientRect.top < 0; setBar(); }).observe($('cover'));
+      new IntersectionObserver(function (es) { atPacks = es[0].isIntersecting; setBar(); }, { threshold: .25 }).observe($('prices'));
+      new IntersectionObserver(function (es) { atEnd = es[0].isIntersecting; setBar(); }).observe($('close'));
+    }
+
+    /* a basketball dribbles down the right edge as you scroll, then lands on the last Book button */
+    if (!reduce && window.requestAnimationFrame) {
+      var ball = $('ball'), sh = $('shadow'), goal = $('goal'), S = 54, ticking = false, landed = false;
+      var frame = function () {
+        ticking = false;
+        var vw = innerWidth, vh = innerHeight, y = window.pageYOffset, wide = vw >= 900;
+        var g = goal.getBoundingClientRect();
+        var gx = g.left + g.width / 2 - S / 2, gy = g.top - S + 4;
+        var endK = Math.max(0, Math.min(1, 1 - (g.top - vh * .55) / (vh * .45)));
+        var started = y > vh * .6;
+        var floor = vh - (wide ? 40 : 110) - S;
+        var hgt = Math.min(260, vh * .32);
+        var ph = (y / 520) % 1;
+        var by = floor - hgt * (1 - Math.pow(2 * ph - 1, 2));
+        var bx = vw - S - Math.max(18, (vw - 1240) / 2 - S - 10);
+        var show = (wide && started) || endK > 0;
+        var x = bx + (gx - bx) * endK, yy = by + (gy - by) * endK;
+        var sq = (!endK && by > floor - 6) ? ' scale(1.08,.9)' : '';
+        ball.style.transform = 'translate(' + x + 'px,' + yy + 'px) rotate(' + (y * .6) + 'deg)' + sq;
+        var lift = (floor - by) / hgt;
+        sh.style.transform = 'translate(' + bx + 'px,' + (floor + S - 4) + 'px) scale(' + (1 - lift * .5) + ')';
+        ball.classList.toggle('x-vis', show); sh.classList.toggle('x-vis', show && endK === 0);
+        if (endK >= 1 && !landed) { landed = true; goal.classList.remove('x-landed'); void goal.offsetWidth; goal.classList.add('x-landed'); }
+        if (endK < .9) landed = false;
+      };
+      var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+      addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+    }
+  })();
+  </script>
   <script src="/site.js" defer></script>
 </body>
 </html>
